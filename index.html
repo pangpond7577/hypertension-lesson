@@ -88,7 +88,7 @@ body::before{
     radial-gradient(circle 240px at 92% 4%, rgba(255,251,230,0.75), transparent 70%),
     linear-gradient(180deg, var(--bg-top) 0%, #E4F4FF 45%, var(--bg-bottom) 100%);
 }
-h1,h2,h3,.tab-title,.question-box,.menu-card,button,.btn,.tab-btn,.score-num,.quality-badge,.media-card-title,.bin-title{
+h1,h2,h3,.tab-title,.question-box,.menu-card,button,.btn,.tab-btn,.score-num,.quality-badge,.media-card-title{
   font-weight:700;
 }
 
@@ -406,31 +406,6 @@ a{ color:var(--sky); }
   box-shadow:var(--shadow-sm);
 }
 .bullet-item .b-icon{ font-size:1.6rem; flex-shrink:0; line-height:1.2; }
-
-/* ---------- Game ---------- */
-.game-area{ display:flex; gap:20px; flex-wrap:wrap; }
-.game-area > div:first-child{ flex:1 1 260px; }
-.game-pool{ display:flex; flex-wrap:wrap; gap:10px; align-content:flex-start; }
-.food-chip{
-  background:var(--card-solid);
-  border-radius:999px; padding:10px 16px; cursor:grab; font-weight:600;
-  box-shadow:inset 0 -3px 0 rgba(40,90,140,0.08), var(--shadow-sm);
-  user-select:none;
-  transition:transform .15s;
-}
-.food-chip:hover{ transform:translateY(-3px); }
-.food-chip:active{ cursor:grabbing; }
-.food-chip.selected-chip{ background:var(--yellow); outline:none; animation:pop .35s ease; }
-.game-bins{ flex:1 1 260px; display:flex; flex-direction:column; gap:14px; }
-.bin{
-  min-height:120px; border-radius:var(--radius-sm); padding:12px; border:2px dashed rgba(46,36,24,0.25);
-  display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start;
-  box-shadow:inset 0 3px 8px rgba(0,0,0,0.05);
-}
-.bin-low{ background:var(--green-soft); }
-.bin-high{ background:var(--red-soft); }
-.bin-title{ width:100%; margin-bottom:4px; }
-.bin.dragover{ border-style:solid; border-color:var(--sky); background:var(--sky-soft); }
 
 /* ---------- Score ---------- */
 .score-compare{ display:flex; gap:18px; flex-wrap:wrap; justify-content:center; text-align:center; margin:16px 0;}
@@ -759,7 +734,6 @@ footer{
   .score-num{ font-size:1.6rem; }
 
   .warn-grid{ grid-template-columns:1fr; }
-  .game-area{ gap:14px; }
   footer{ padding:28px max(16px, env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom)); }
 }
 @media (max-width:350px){
@@ -770,7 +744,7 @@ footer{
 /* จอสัมผัส: ไม่ใช้เอฟเฟกต์ลอยตอนชี้ (บนมือถือจะค้างหลังแตะ) */
 @media (hover:none){
   button:hover, .btn:hover, .menu-card:hover, .opt-item:hover, .media-card:hover,
-  .flip-card:hover, .source-card:hover, .food-chip:hover, .tab-btn:hover{ transform:none; filter:none; }
+  .flip-card:hover, .source-card:hover, .tab-btn:hover{ transform:none; filter:none; }
 }
 @media (prefers-reduced-motion:reduce){
   *{ transition:none !important; animation:none !important; }
@@ -905,33 +879,6 @@ footer{
       <div class="tab-title" style="text-align:left;">📚 เนื้อหาความรู้: โปรแกรมส่งเสริมความรอบรู้ด้านการบริโภคอาหาร</div>
       <div class="tab-btns" id="tabButtons"></div>
       <div id="tabPanes"></div>
-    </div>
-  </div>
-
-  <!-- ===== GAME PAGE ===== -->
-  <div class="section-page hidden" id="gamePage">
-    <button class="btn-gray back-btn" onclick="goDashboard()">⬅ กลับสู่เมนู</button>
-    <div class="glass shine">
-      <div class="tab-title" style="text-align:left;">🎮 เกม: จัดกลุ่มอาหารเค็ม-ไม่เค็ม</div>
-      <p>👉 ลากการ์ดอาหาร (หรือแตะเพื่อเลือก แล้วแตะตะกร้าที่ต้องการ) ไปใส่ในตะกร้าให้ถูกต้อง</p>
-      <div class="game-area">
-        <div>
-          <div class="bin-title">🍽️ อาหารทั้งหมด</div>
-          <div class="game-pool" id="foodPool"></div>
-        </div>
-        <div class="game-bins">
-          <div class="bin bin-low" id="binLow" ondragover="allowDrop(event)" ondrop="dropFood(event,'low')" onclick="clickBin('low')">
-            <div class="bin-title">🥦 โซเดียมต่ำ (ดีต่อสุขภาพ)</div>
-          </div>
-          <div class="bin bin-high" id="binHigh" ondragover="allowDrop(event)" ondrop="dropFood(event,'high')" onclick="clickBin('high')">
-            <div class="bin-title">🍟 โซเดียมสูง (ควรเลี่ยง)</div>
-          </div>
-        </div>
-      </div>
-      <div id="gameResult" style="margin-top:16px; font-weight:bold; text-align:center; font-size:1.1rem;"></div>
-      <div style="text-align:center; margin-top:10px;">
-        <button class="btn-purple" onclick="resetGame()">🔄 เล่นใหม่</button>
-      </div>
     </div>
   </div>
 
@@ -1074,19 +1021,6 @@ const TABS = [
      {icon:"❌", text:"กล้าปฏิเสธอาหารเสี่ยง เช่น ของทอด ของหมักดอง เมื่อมีทางเลือกที่ดีกว่า"},
      {icon:"🎯", text:"ตัดสินใจเลือกพฤติกรรมสุขภาพที่ดีอย่างสม่ำเสมอเพื่อผลลัพธ์ระยะยาว"}
    ]}
-];
-
-const FOODS = [
-  {name:"ผักสด", icon:"🥬", type:"low"},
-  {name:"ผลไม้สด", icon:"🍎", type:"low"},
-  {name:"ข้าวกล้อง", icon:"🍚", type:"low"},
-  {name:"ปลานึ่ง", icon:"🐟", type:"low"},
-  {name:"นมจืด", icon:"🥛", type:"low"},
-  {name:"บะหมี่กึ่งสำเร็จรูป", icon:"🍜", type:"high"},
-  {name:"ไส้กรอก", icon:"🌭", type:"high"},
-  {name:"มันฝรั่งทอด", icon:"🍟", type:"high"},
-  {name:"ผักดอง", icon:"🥒", type:"high"},
-  {name:"น้ำปลา/ซอสปรุงรส", icon:"🧂", type:"high"}
 ];
 
 /* คลังสื่อความรู้: อินโฟกราฟิกวาดด้วย inline SVG (ไม่พึ่งไฟล์ภายนอก) */
@@ -1475,10 +1409,6 @@ let currentQIndex = 0;
 let userAnswers = [];
 let selectedOptIdx = null;
 
-let draggedFood = null;
-let selectedChip = null;
-let gamePlaced = {};
-
 /* ================= INIT ================= */
 window.onload = function(){
   const savedName = localStorage.getItem('hbp_name');
@@ -1490,7 +1420,6 @@ window.onload = function(){
     sendToBackend({type:'visit', name:savedName});
   }
   buildTabs();
-  buildFoodPool();
   buildMedia();
 };
 
@@ -1519,7 +1448,6 @@ function logout(){
   document.getElementById('studentName').value='';
   document.getElementById('mainApp').classList.add('hidden');
   document.getElementById('loginScreen').classList.remove('hidden');
-  resetGame();
 }
 
 /* ================= NAVIGATION ================= */
@@ -1551,13 +1479,14 @@ function goSection(section){
     alert('🔒 กรุณาทำแบบทดสอบก่อนเรียนให้เสร็จก่อนนะครับ');
     return;
   }
+  // เกมวิ่งหนีเค็มเป็นหน้าแยก (salt-runner.html) เปิดแทนหน้าปัจจุบัน
+  if(section==='game'){ location.href = 'salt-runner.html'; return; }
   document.querySelectorAll('.section-page').forEach(el=>el.classList.add('hidden'));
   document.getElementById('dashboardPage').classList.add('hidden');
 
   if(section==='pretest'){ startTest('pre'); }
   else if(section==='posttest'){ startTest('post'); }
   else if(section==='content'){ document.getElementById('contentPage').classList.remove('hidden'); }
-  else if(section==='game'){ document.getElementById('gamePage').classList.remove('hidden'); }
   else if(section==='score'){ showScore(); document.getElementById('scorePage').classList.remove('hidden'); }
   else if(section==='media'){ document.getElementById('mediaPage').classList.remove('hidden'); }
   else if(section==='plan'){ renderPlan(); document.getElementById('planPage').classList.remove('hidden'); scrollToPage('planPage'); }
@@ -2081,7 +2010,7 @@ const PLAN_WEEKS = [
   ]},
   {week:"3", title:"ฝึกต่อด้วยตนเอง", skill:"ทบทวนทักษะสัปดาห์ที่ 1–2", mode:"เรียนรู้ด้วยตนเองผ่านเว็บแอป", items:[
     {icon:"📸", label:"ส่งรูปอาหารให้ Checkเค็ม ทุกมื้อ", go:()=>openLink(CHECK_KHEM_URL)},
-    {icon:"🎮", label:"เกมจัดกลุ่มอาหารเค็ม-ไม่เค็ม", go:()=>goSection('game')},
+    {icon:"🎮", label:"เกมวิ่งหนีเค็ม", go:()=>goSection('game')},
     {icon:"🧭", label:"ทบทวนตามปัญหาที่พบ", go:()=>openTool('review')}
   ]},
   {week:"4", title:"เลือกให้เป็น เน้นเป้าหมาย กินได้ในชีวิตจริง", skill:"การตัดสินใจ", mode:"พบหน้าครั้งที่ 3", items:[
@@ -2419,88 +2348,6 @@ function renderReflect(el){
     sendToBackend({type:'reflection', name:studentName(), changed:data.changed, barrier:data.barrier, keep:data.keep});
     setFeedback(el.querySelector('.act-feedback'), 'ok', '✅ บันทึกแล้ว ขอบคุณที่ร่วมโปรแกรมจนจบ!');
   };
-}
-
-/* ================= GAME ================= */
-function buildFoodPool(){
-  resetGame();
-}
-
-function resetGame(){
-  gamePlaced = {};
-  selectedChip = null;
-  const pool = document.getElementById('foodPool');
-  const binLow = document.getElementById('binLow');
-  const binHigh = document.getElementById('binHigh');
-  pool.innerHTML='';
-  binLow.querySelectorAll('.food-chip').forEach(el=>el.remove());
-  binHigh.querySelectorAll('.food-chip').forEach(el=>el.remove());
-  document.getElementById('gameResult').textContent='';
-
-  const shuffled = shuffleArray(FOODS);
-  shuffled.forEach((f,i)=>{
-    const chip = document.createElement('div');
-    chip.className='food-chip';
-    chip.textContent = `${f.icon} ${f.name}`;
-    chip.draggable = true;
-    chip.dataset.idx = i;
-    chip.dataset.type = f.type;
-    chip.id = 'food-'+i;
-    chip.ondragstart = (e)=>{ draggedFood = chip; e.dataTransfer.setData('text', chip.id); };
-    chip.onclick = ()=> selectChip(chip);
-    pool.appendChild(chip);
-  });
-}
-
-function selectChip(chip){
-  if(selectedChip) selectedChip.classList.remove('selected-chip');
-  if(selectedChip === chip){ selectedChip=null; return; }
-  selectedChip = chip;
-  chip.classList.add('selected-chip');
-}
-
-function allowDrop(e){ e.preventDefault(); }
-
-function dropFood(e, binType){
-  e.preventDefault();
-  const id = e.dataTransfer.getData('text');
-  const chip = document.getElementById(id);
-  if(chip) placeFood(chip, binType);
-}
-
-function clickBin(binType){
-  if(selectedChip){
-    placeFood(selectedChip, binType);
-    selectedChip = null;
-  }
-}
-
-function placeFood(chip, binType){
-  chip.classList.remove('selected-chip');
-  const bin = document.getElementById(binType==='low' ? 'binLow' : 'binHigh');
-  bin.appendChild(chip);
-  chip.draggable=false;
-  chip.onclick=null;
-  gamePlaced[chip.id] = binType;
-  if(chip.dataset.type === binType){
-    chip.style.outline='3px solid var(--green-d)';
-  } else {
-    chip.style.outline='3px solid var(--red-d)';
-  }
-  checkGameDone();
-}
-
-function checkGameDone(){
-  const total = FOODS.length;
-  const placedCount = Object.keys(gamePlaced).length;
-  if(placedCount === total){
-    let correct = 0;
-    document.querySelectorAll('.food-chip').forEach(chip=>{
-      const placedType = gamePlaced[chip.id];
-      if(placedType === chip.dataset.type) correct++;
-    });
-    document.getElementById('gameResult').innerHTML = `🎯 คุณจัดกลุ่มถูกต้อง ${correct}/${total} รายการ! ${correct===total ? '🎉 เก่งมาก!' : 'ลองดูรายการที่ผิดแล้วลองใหม่ได้นะ'}`;
-  }
 }
 
 /* ================= MEDIA LIBRARY ================= */

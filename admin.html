@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตรวจคูปองวิ่งหนีเค็ม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for the admin at the hypertension class: calm, certain, fast to read
+   IDEA a prize-desk ledger: scan, see a clear yes or no, sign it out
+   PICTURE the verdict card itself, large, green for valid and red for not
+   COLOUR white page, leaf green #128a51 for valid, tomato red #d62f33 for invalid, amber for already redeemed
+   TYPE Kanit display + Sarabun text
+   LAYOUT one column up to 640px: verdict card, then log with counts and table */
+:root{color-scheme:light dark;--bg:light-dark(#f3f7f1,#0f1612);--card:light-dark(#fff,#18211b);--ink:light-dark(#18211b,#eef5ef);--mute:light-dark(#56625a,#a9b8ad);--line:light-dark(#dfe7e0,#2a362e);--ok:#128a51;--okbg:light-dark(#e2f5e9,#123323);--no:#d62f33;--nobg:light-dark(#fde3e1,#3b1615);--warn:#b26a00;--warnbg:light-dark(#fff1d1,#3a2a0c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",Tahoma,sans-serif}
+.top{background:#128a51;color:#fff;padding:18px max(16px,4vw)}
+.top h1{margin:0;font:700 clamp(26px,5vw,34px)/1.1 Kanit,sans-serif}
+.top p{margin:4px 0 0;opacity:.92}
+main{max-width:640px;margin:0 auto;padding:16px max(16px,3vw) 40px}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;margin-bottom:14px;border:1px solid var(--line)}
+.v{border:0;border-left:12px solid var(--line)}
+.v.ok{background:var(--okbg);border-left-color:var(--ok)}
+.v.no{background:var(--nobg);border-left-color:var(--no)}
+.v.warn{background:var(--warnbg);border-left-color:var(--warn)}
+.v h2{margin:0 0 8px;font:700 clamp(24px,5vw,30px)/1.15 Kanit,sans-serif}
+.v.ok h2{color:var(--ok)}
+.v.no h2{color:var(--no)}
+.v.warn h2{color:var(--warn)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:8px 0 0}
+dt{color:var(--mute)}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.big{font:700 26px/1.2 Kanit,sans-serif}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:#128a51;color:#fff;font:700 20px Kanit,sans-serif;cursor:pointer;margin-top:14px}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:17px;min-height:48px}
+.btn:focus-visible,input:focus-visible,.x:focus-visible{outline:4px solid #1561c2;outline-offset:3px}
+h3{font:700 20px Kanit,sans-serif;margin:0 0 8px}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-bottom:12px}
+.tally div{background:var(--bg);border-radius:14px;padding:8px 12px}
+.tally b{display:block;font:700 28px/1.1 Kanit,sans-serif}
+.tally span{color:var(--mute);font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td.n{white-space:nowrap}
+.x{border:0;background:none;color:var(--no);font:600 14px Sarabun,sans-serif;cursor:pointer;text-decoration:underline;min-height:36px}
+.paste{display:flex;gap:8px;flex-wrap:wrap}
+.paste input{flex:1;min-width:200px;height:48px;font:16px Sarabun,sans-serif;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink)}
+.paste .btn{width:auto;margin:0;padding:0 18px;min-height:48px;font-size:17px}
+.muted{color:var(--mute);font-size:15px;margin:8px 0 0}
+.msg{min-height:1.5em;color:var(--ok);font-weight:600;margin-top:8px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>ตรวจคูปองแลกของรางวัล</h1>
+  <p>เกมวิ่งหนีเค็ม · ห้องเรียนผู้ป่วยโรคความดันโลหิตสูง</p>
+</header>
+<main>
+  <section id="result"></section>
+  <section class="card">
+    <h3>สรุปของรางวัลที่มอบแล้ว</h3>
+    <div class="tally" id="tally"></div>
+    <div class="scroll"><table><thead><tr><th>เวลา</th><th>ผู้รับ</th><th>รางวัล</th><th>รหัส</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
+    <button class="btn sec" id="copy">คัดลอกรายการทั้งหมด (วางใน Excel หรือ Google Sheets ได้)</button>
+    <div class="msg" id="msg" role="status"></div>
+    <p class="muted">รายการนี้เก็บไว้ในเครื่องนี้เครื่องเดียว ควรให้แอดมินใช้มือถือเครื่องเดียวสแกนทุกคูปอง ระบบจึงจะเตือนได้ถ้ามีคูปองซ้ำ</p>
+  </section>
+  <section class="card">
+    <h3>วางลิงก์คูปองเอง</h3>
+    <form class="paste" id="pasteForm"><input id="paste" placeholder="วางลิงก์จากการสแกน QR" aria-label="ลิงก์คูปอง"><button class="btn" type="submit">ตรวจ</button></form>
+    <p class="muted">ปกติแค่เปิดกล้องมือถือสแกน QR จากเกม หน้านี้จะเปิดขึ้นมาพร้อมผลตรวจเอง</p>
+  </section>
+</main>
+<script>
+{
+// ต้องตรงกับ SECRET ในไฟล์เกม
+const SECRET='kem-bankruat-2569';
+const $=s=>document.querySelector(s);
+const fmt=n=>Number(n).toLocaleString('en-US');
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const when=t=>new Date(t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
+function sig(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+const unb64=p=>decodeURIComponent(escape(atob(p.replace(/-/g,'+').replace(/_/g,'/'))));
+let log=[];try{log=JSON.parse(localStorage.getItem('kem-admin-log')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('kem-admin-log',JSON.stringify(log))}catch(e){}};
+let cur=null;
+
+function parse(h){
+  h=(h||'').replace(/^.*#/,'').trim();if(!h)return null;
+  const i=h.lastIndexOf('.');if(i<1)return {bad:true};
+  const p=h.slice(0,i),s=h.slice(i+1);
+  if(sig(p+SECRET)!==s)return {bad:true};
+  try{return JSON.parse(unb64(p))}catch(e){return {bad:true}}
+}
+function show(v){
+  cur=v;const r=$('#result');
+  if(!v){r.innerHTML='<div class="card v"><h2>พร้อมสแกน</h2><p>ใช้กล้องมือถือสแกน QR จากหน้าคูปองในเกม ผลตรวจจะขึ้นที่นี่</p></div>';return}
+  if(v.bad){r.innerHTML='<div class="card v no"><h2>คูปองไม่ถูกต้อง</h2><p>QR นี้ไม่ได้มาจากเกม หรือถูกแก้ไข ไม่ควรมอบของรางวัล</p></div>';return}
+  const done=log.find(x=>x.c===v.c);
+  const info=`<dl><dt>ผู้รับ</dt><dd class="big">${esc(v.n)}</dd><dt>รางวัล</dt><dd class="big">${esc(v.r)}</dd><dt>รหัส</dt><dd>${esc(v.c)}</dd><dt>ใช้เหรียญ</dt><dd>${fmt(v.p)} เหรียญ</dd><dt>แลกในเกมเมื่อ</dt><dd>${when(v.t)}</dd></dl>`;
+  if(done){r.innerHTML=`<div class="card v warn"><h2>คูปองนี้มอบของไปแล้ว</h2><p>บันทึกไว้เมื่อ ${when(done.at)} ห้ามมอบซ้ำ</p>${info}</div>`;return}
+  r.innerHTML=`<div class="card v ok"><h2>คูปองถูกต้อง มอบของได้</h2>${info}<button class="btn" id="give">มอบของแล้ว บันทึก</button></div>`;
+  $('#give').focus({preventScroll:true});
+}
+function renderLog(){
+  const count={};log.forEach(x=>count[x.r]=(count[x.r]||0)+1);
+  $('#tally').innerHTML=`<div><b>${fmt(log.length)}</b><span>รวมทุกรายการ</span></div>`+Object.entries(count).map(([k,n])=>`<div><b>${fmt(n)}</b><span>${esc(k)}</span></div>`).join('');
+  $('#log').innerHTML=log.length?log.slice().reverse().map(x=>`<tr><td class="n">${when(x.at)}</td><td>${esc(x.n)}</td><td>${esc(x.r)}</td><td class="n">${esc(x.c)}</td><td><button class="x" data-c="${esc(x.c)}">ยกเลิก</button></td></tr>`).join(''):'<tr><td colspan="5">ยังไม่มีการมอบของ</td></tr>';
+}
+document.addEventListener('click',e=>{
+  if(e.target.id==='give'&&cur&&!cur.bad){log.push({c:cur.c,n:cur.n,r:cur.r,p:cur.p,t:cur.t,at:Date.now()});save();renderLog();show(cur);$('#msg').textContent='บันทึกแล้ว'}
+  const x=e.target.closest('.x');
+  if(x){const c=x.dataset.c;if(x.dataset.sure){log=log.filter(i=>i.c!==c);save();renderLog();show(cur)}else{x.dataset.sure=1;x.textContent='กดอีกครั้งเพื่อยืนยัน'}}
+});
+$('#copy').addEventListener('click',async()=>{
+  const rows=[['เวลาที่มอบ','ผู้รับ','รางวัล','รหัสคูปอง','เหรียญ','แลกในเกมเมื่อ']].concat(log.map(x=>[when(x.at),x.n,x.r,x.c,x.p,when(x.t)]));
+  const tsv=rows.map(r=>r.map(c=>String(c).replace(/\t|\n/g,' ')).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(tsv);$('#msg').textContent='คัดลอกแล้ว นำไปวางในตารางได้เลย'}catch(err){$('#msg').textContent='คัดลอกไม่ได้ในเบราว์เซอร์นี้'}
+});
+$('#pasteForm').addEventListener('submit',e=>{e.preventDefault();show(parse($('#paste').value))});
+window.addEventListener('hashchange',()=>show(parse(location.hash)));
+renderLog();show(parse(location.hash));
+}
+</script>
+</body>
+</html>
