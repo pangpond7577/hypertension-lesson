@@ -573,6 +573,8 @@ footer{
 .plan-banner .pb-icon{ font-size:2.6rem; line-height:1; filter:drop-shadow(0 4px 6px rgba(40,90,140,0.25)); }
 .plan-banner .pb-text{ flex:1 1 200px; color:var(--ink-soft); }
 .plan-banner .pb-text b{ display:block; font-size:1.2rem; color:var(--green-text); }
+.line-banner{ text-decoration:none; color:var(--ink); background:linear-gradient(135deg, #DDF7E4 0%, #DDF1FD 100%) !important; }
+.line-banner .btn-line{ flex-shrink:0; }
 .week-card{ background:var(--card-solid); border-radius:var(--radius-sm); padding:16px 18px; box-shadow:var(--shadow-sm); margin-bottom:16px; }
 .week-head{ display:flex; gap:14px; align-items:center; margin-bottom:12px; }
 .week-num{
@@ -722,7 +724,7 @@ footer{
   .label-answer button{ width:100%; }
   .tf-btns button{ flex:1; }
   .btn-line{ width:100%; }
-  .plan-banner > button{ width:100%; }
+  .plan-banner > button, .plan-banner > .btn-line{ width:100%; }
   .week-card{ padding:14px 12px; }
   .week-num{ min-width:64px; }
   .tool-actions > .btn-green{ width:100%; }
@@ -816,6 +818,15 @@ footer{
       </div>
       <button type="button" class="btn-green">เปิดแผน ➡</button>
     </div>
+    <!-- href ใส่จาก CHECK_KHEM_URL ตอนโหลดหน้า -->
+    <a class="glass plan-banner line-banner" id="lineBanner" href="#" target="_blank" rel="noopener">
+      <span class="pb-icon">📸</span>
+      <div class="pb-text">
+        <b>ส่งรูปอาหารให้ Checkเค็ม วิเคราะห์</b>
+        ถ่ายรูปอาหารที่กิน แล้วส่งในแชต LINE ระบบจะประเมินปริมาณโซเดียมให้
+      </div>
+      <span class="btn-line">💬 เปิด LINE</span>
+    </a>
     <div class="glass">
       <div class="tab-title" style="text-align:left;">📋 เมนูบทเรียน</div>
       <div class="menu-grid">
@@ -1419,6 +1430,7 @@ window.onload = function(){
     refreshLocks();
     sendToBackend({type:'visit', name:savedName});
   }
+  document.getElementById('lineBanner').href = CHECK_KHEM_URL;
   buildTabs();
   buildMedia();
 };
@@ -1930,7 +1942,7 @@ function renderTrueFake(el){
   show();
 }
 
-const CHECK_KHEM_URL = "https://lin.ee/ZrjXDmU";
+const CHECK_KHEM_URL = "https://lin.ee/oliySd9";
 
 function renderCheckKhem(el){
   el.innerHTML = `<div class="line-card">
