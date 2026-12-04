@@ -687,6 +687,9 @@ footer{
 .num3 div{ background:var(--yellow-soft); border-radius:14px; padding:10px 6px; }
 .num3 b{ display:block; font-size:1.5rem; color:var(--red-d); }
 .num3 span{ font-size:0.95rem; color:var(--ink-soft); line-height:1.4; }
+.site-group{ font-weight:700; margin:12px 0 8px; }
+.site-group:first-of-type{ margin-top:4px; }
+.source-card em{ display:block; font-style:normal; font-size:0.95rem; color:var(--ink-soft); line-height:1.45; }
 .formula{ margin-top:10px; padding:10px 14px; border-radius:12px; background:var(--sky-soft); font-weight:700; text-align:center; }
 .ml-act{ margin-bottom:8px; }
 
@@ -1352,6 +1355,29 @@ const ML_INTRO = `<div class="ml-intro">
   ข้อมูลและโฆษณาเรื่องอาหารมีอยู่ทุกที่ ถ้าเลือกเชื่อผิด อาจกินเค็มเกินโดยไม่รู้ตัว ฝึก 3 ทักษะนี้เพื่อป้องกันความดันโลหิตสูง</div>
 </div>`;
 
+// เว็บไซต์ตัวอย่างที่กดเข้าไปดูได้จริง (แสดงในเรื่อง "ค้นเป็น")
+const ML_SITES = [
+  {group:"🏛️ หน่วยงานรัฐ กระทรวงสาธารณสุข", sites:[
+    {icon:"🏥", name:"กระทรวงสาธารณสุข", url:"https://www.moph.go.th", desc:"ข่าวและนโยบายสุขภาพของประเทศ"},
+    {icon:"🥗", name:"กรมอนามัย", url:"https://anamai.moph.go.th", desc:"อาหาร โภชนาการ และการลดเค็ม"},
+    {icon:"🩺", name:"กรมควบคุมโรค", url:"https://ddc.moph.go.th", desc:"โรคไม่ติดต่อ ความดันโลหิตสูง · สายด่วน 1422"},
+    {icon:"🔢", name:"สำนักงานคณะกรรมการอาหารและยา (อย.)", url:"https://www.fda.moph.go.th", desc:"ตรวจเลข อย. · สายด่วน 1556"},
+    {icon:"🛒", name:"ออรอร์ (อย.)", url:"https://oryor.com", desc:"ความรู้สำหรับผู้บริโภค เลือกซื้ออาหารปลอดภัย"},
+    {icon:"👩‍⚕️", name:"กรมการแพทย์", url:"https://www.dms.go.th", desc:"ความรู้โรคและการรักษาจากแพทย์"},
+    {icon:"🏘️", name:"กรมสนับสนุนบริการสุขภาพ", url:"https://hss.moph.go.th", desc:"งาน อสม. และสุขภาพภาคประชาชน"}
+  ]},
+  {group:"🤝 องค์กรด้านสุขภาพและสถาบันวิชาการ", sites:[
+    {icon:"💚", name:"สสส.", url:"https://www.thaihealth.or.th", desc:"สื่อสร้างเสริมสุขภาพ ลดหวาน มัน เค็ม"},
+    {icon:"❤️", name:"สมาคมความดันโลหิตสูงแห่งประเทศไทย", url:"https://thaihypertension.org", desc:"ความรู้เรื่องความดันโลหิตสูงจากผู้เชี่ยวชาญ"},
+    {icon:"🎓", name:"สถาบันโภชนาการ ม.มหิดล", url:"https://inmu.mahidol.ac.th", desc:"ข้อมูลโภชนาการเชิงวิชาการ (.ac.th)"},
+    {icon:"🛡️", name:"ศูนย์ต่อต้านข่าวปลอม", url:"https://www.antifakenewscenter.com", desc:"ตรวจสอบข่าวปลอม · เป็นเว็บ .com ของรัฐ ต้องดูว่าใครเป็นเจ้าของ ไม่ใช่ดูแค่ท้ายชื่อเว็บ"}
+  ]}
+];
+const ML_SITES_HTML = `<div class="ml-card"><h4>🔗 ตัวอย่างเว็บไซต์ที่น่าเชื่อถือ (กดเข้าไปดูได้)</h4>
+  ${ML_SITES.map(g=>`<div class="site-group">${g.group}</div><div class="source-cards">${g.sites.map(s=>
+    `<a class="source-card" href="${s.url}" target="_blank" rel="noopener"><span>${s.icon}</span><span><b>${s.name}</b><small>${s.url.replace(/^https:\/\//,'')}</small><em>${s.desc}</em></span></a>`).join('')}</div>`).join('')}
+</div>`;
+
 const ML_MODULES = [
   {icon:"🔎", title:"ค้นเป็น", sub:"หาข้อมูลจากแหล่งที่น่าเชื่อถือ",
    content:`<div class="ml-card"><h4>🏛️ แหล่งข้อมูลที่น่าเชื่อถือ</h4><ul>
@@ -1359,6 +1385,7 @@ const ML_MODULES = [
       <li><b>องค์กรด้านสุขภาพ:</b> สมาคมความดันโลหิตสูงแห่งประเทศไทย สสส. ศูนย์ต่อต้านข่าวปลอม</li>
       <li><b>โรงพยาบาลรัฐและมหาวิทยาลัย</b></li>
       <li><b>บุคลากรสุขภาพใกล้ตัว:</b> แพทย์ พยาบาล เภสัชกร อสม. และ รพ.สต. ใกล้บ้าน</li></ul></div>
+    ${ML_SITES_HTML}
     <div class="ml-card"><h4>🌐 ดูชื่อเว็บไซต์ให้เป็น</h4><div class="domain-list">
       <div class="domain ok"><span class="dm"><code>.go.th</code> <code>.ac.th</code></span><span>หน่วยงานรัฐและมหาวิทยาลัย น่าเชื่อถือสูง</span></div>
       <div class="domain mid"><span class="dm"><code>.or.th</code></span><span>องค์กรต่าง ๆ ต้องดูว่าเป็นองค์กรอะไร</span></div>
