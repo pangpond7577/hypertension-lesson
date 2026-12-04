@@ -662,6 +662,103 @@ footer{
 .cc-total{ margin-top:6px; font-weight:700; color:var(--red-d); }
 .cc-total:empty{ display:none; }
 
+/* ---------- ทักษะการรู้เท่าทันสื่อ ---------- */
+.ml-intro{ display:flex; gap:14px; align-items:center; background:var(--yellow-soft); border-radius:var(--radius-sm); padding:14px 16px; margin:4px 0 8px; box-shadow:var(--shadow-sm); line-height:1.55; }
+.ml-stat{ flex-shrink:0; text-align:center; min-width:96px; }
+.ml-stat b{ display:block; font-size:1.9rem; line-height:1.1; color:var(--red-d); }
+.ml-stat span{ font-size:0.95rem; color:var(--ink-soft); }
+.ml-card{ background:var(--card-solid); border-radius:var(--radius-sm); padding:14px 18px; box-shadow:var(--shadow-sm); margin-bottom:12px; line-height:1.6; }
+.ml-card h4{ margin:0 0 8px; font-size:1.08rem; color:var(--green-text); }
+.ml-card ul, .ml-card ol{ margin:0; padding-left:1.4em; }
+.ml-card li{ margin:3px 0; }
+.ml-card code{ background:var(--sky-soft); color:var(--sky); padding:1px 6px; border-radius:6px; font-size:0.95em; }
+.ml-key{ margin:10px 0 0; background:var(--green-soft); border-radius:12px; padding:10px 12px; }
+.domain-list, .info3{ display:grid; gap:8px; }
+.domain{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-radius:12px; padding:8px 12px; }
+.domain .dm{ min-width:120px; font-weight:700; }
+.domain.ok, .i3.ok{ background:var(--green-soft); }
+.domain.mid, .i3.mid{ background:var(--yellow-soft); }
+.domain.bad, .i3.bad{ background:var(--red-soft); }
+.i3{ border-radius:12px; padding:8px 12px; }
+.i3 b{ display:block; }
+.q5{ display:flex; flex-wrap:wrap; gap:8px; }
+.q5 span{ background:var(--sky-soft); border-radius:999px; padding:6px 14px; font-weight:600; }
+.num3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; text-align:center; }
+.num3 div{ background:var(--yellow-soft); border-radius:14px; padding:10px 6px; }
+.num3 b{ display:block; font-size:1.5rem; color:var(--red-d); }
+.num3 span{ font-size:0.95rem; color:var(--ink-soft); line-height:1.4; }
+.formula{ margin-top:10px; padding:10px 14px; border-radius:12px; background:var(--sky-soft); font-weight:700; text-align:center; }
+.ml-act{ margin-bottom:8px; }
+
+/* 1.1 ผลการค้นหาจำลอง */
+.serp{ background:#fff; border-radius:var(--radius-sm); padding:12px; box-shadow:var(--shadow-sm); }
+.serp-bar{ border:2px solid var(--line); border-radius:999px; padding:8px 16px; margin-bottom:8px; color:var(--ink-soft); }
+.serp-item{ position:relative; cursor:pointer; border-radius:14px; padding:10px 12px; margin-top:6px; border:2px solid transparent; transition:background-color .15s ease; }
+.serp-item:hover{ background:var(--soft); }
+.serp-item:focus-visible{ outline:3px solid var(--sky); outline-offset:2px; }
+.serp-item.ok{ background:var(--green-soft); border-color:#9ED9AE; }
+.serp-item.bad{ background:var(--red-soft); border-color:var(--red-line); }
+.serp-ad{ display:inline-block; font-size:0.95rem; font-weight:700; background:#fff3c4; color:#8a5a00; border-radius:6px; padding:0 8px; margin-bottom:2px; }
+.serp-url{ font-size:0.95rem; color:#1a7f37; }
+.serp-title{ font-size:1.08rem; font-weight:700; color:#1a4fb5; line-height:1.4; }
+.serp-snip{ font-size:0.95rem; color:var(--ink-soft); line-height:1.5; }
+.serp-verdict:empty{ display:none; }
+.serp-verdict{ margin-top:6px; font-weight:600; }
+
+/* 1.2 ตัดสินแหล่งข้อมูล */
+.judge-list{ display:grid; gap:10px; }
+.judge-row{ background:var(--card-solid); border:2px solid var(--line); border-radius:16px; padding:10px 14px; }
+.judge-row.ok{ background:var(--green-soft); border-color:#9ED9AE; }
+.judge-row.bad{ background:var(--red-soft); border-color:var(--red-line); }
+.judge-t{ font-weight:600; margin-bottom:6px; }
+.judge-btns{ display:flex; gap:8px; flex-wrap:wrap; }
+.judge-why:empty{ display:none; }
+.search-link{
+  display:inline-flex; align-items:center; min-height:46px; padding:8px 16px; border-radius:999px;
+  text-decoration:none; font-weight:700; color:var(--ink); box-shadow:inset 0 -3px 0 rgba(40,90,140,0.12), var(--shadow-sm);
+}
+
+/* 2.1 จับผิดโฆษณา */
+.ad-post{ background:#fff; border-radius:var(--radius-sm); padding:12px 14px; box-shadow:var(--shadow-sm); display:grid; gap:6px; max-width:520px; }
+.ad-head{ display:flex; gap:10px; align-items:center; margin-bottom:4px; }
+.ad-head small{ display:block; color:var(--ink-soft); font-size:0.95rem; }
+.ad-avatar{ font-size:1.8rem; width:46px; height:46px; display:grid; place-items:center; background:var(--green-soft); border-radius:50%; }
+.ad-line{
+  display:block; width:100%; text-align:left; min-height:0; padding:8px 12px; border-radius:12px;
+  background:var(--soft); color:var(--ink); text-shadow:none; box-shadow:none; border:2px dashed transparent; font-weight:600;
+}
+.ad-line:hover{ background:var(--yellow-soft); border-color:var(--line); filter:none; }
+.ad-line.found{ background:var(--red-soft); border-color:var(--red-line); border-style:solid; }
+.ad-sign{ display:block; margin-top:4px; font-size:0.95rem; color:var(--red-d); }
+.ad-count{ margin-top:10px; font-weight:600; }
+.ad-count b{ font-size:1.2rem; color:var(--green-text); }
+
+/* ฉลากแตะดูคำอธิบาย / หาโซเดียมแฝง / เครื่องคิด */
+button.nl-hot{
+  width:100%; min-height:0; border-radius:6px; padding:6px 4px; background:transparent; color:#111;
+  text-shadow:none; box-shadow:none; border:0; border-bottom:1px solid #BDB5AA; font-weight:400; text-align:left; gap:10px;
+}
+button.nl-hot:hover{ background:var(--yellow-soft); filter:none; }
+button.nl-hot span::after{ content:" ❓"; font-size:0.9em; }
+button.nl-hot.seen span::after{ content:" ✅"; }
+button.nl-hot.active{ background:var(--yellow); }
+.ingr-box{ background:#fff; border:2px solid #111; border-radius:10px; padding:12px; }
+.ingr-title{ font-weight:700; margin-bottom:8px; }
+.ingr-list{ display:flex; flex-wrap:wrap; gap:8px; }
+.ingr{
+  min-height:44px; padding:6px 14px; border-radius:999px; background:var(--soft); color:var(--ink);
+  text-shadow:none; box-shadow:none; border:2px solid var(--line); font-weight:600;
+}
+.ingr:hover{ background:var(--yellow-soft); filter:none; }
+.ingr.found{ background:var(--red-soft); border-color:var(--red-line); color:var(--red-d); }
+.ingr.miss{ animation:shake .4s ease; }
+@keyframes shake{ 25%{ transform:translateX(-4px); } 75%{ transform:translateX(4px); } }
+.calc-inputs{ display:flex; gap:12px; flex-wrap:wrap; }
+.calc-inputs .form-row{ flex:1 1 220px; margin-bottom:0; }
+.calc-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 52px; gap:10px; align-items:center; margin-top:8px; }
+.calc-row .meter{ height:16px; }
+.calc-row b{ text-align:right; }
+
 /* คลังสื่อ: ค้นหา + ป้ายทักษะ */
 .media-search{ width:100%; text-align:left; margin-bottom:14px; }
 .lib-item{ display:contents; }
@@ -725,6 +822,12 @@ footer{
   .tf-btns button{ flex:1; }
   .btn-line{ width:100%; }
   .plan-banner > button, .plan-banner > .btn-line{ width:100%; }
+  .ml-intro{ flex-direction:column; text-align:center; }
+  .ml-card{ padding:12px 14px; }
+  .num3{ grid-template-columns:1fr; }
+  .calc-row{ grid-template-columns:1fr 52px; }
+  .calc-row > span:first-child{ grid-column:1 / -1; }
+  .judge-btns > button{ flex:1; }
   .week-card{ padding:14px 12px; }
   .week-num{ min-width:64px; }
   .tool-actions > .btn-green{ width:100%; }
@@ -1151,10 +1254,7 @@ const SKILL_MEDIA = [
   },
   { // 3 การรู้เท่าทันสื่อ
     video:{title:"วิธีตรวจสอบข่าวปลอมด้านสุขภาพ", url:"https://www.youtube.com/watch?v=5enqci2Ln28", source:"สุขภาพคนไทย: Thai Health Report Voice EP.6 (YouTube)"},
-    infographics:[
-      {title:"เช็ก 4 ข้อก่อนเชื่อ", img:"", source:""},
-      {title:"คำโฆษณาอันตราย", img:"", source:""}
-    ]
+    infographics:[]   // เนื้อหาอยู่ใน ML_MODULES (ค้นเป็น · กรองเป็น · อ่านฉลากเป็น)
   },
   { // 4 การจัดการตนเอง
     video:{title:"ทำอาหารลดเค็มด้วยสมุนไพร", url:"", source:""},
@@ -1243,24 +1343,168 @@ const DIALOGUES = [
   ]}
 ];
 
-const TF_ITEMS = [
-  {t:"📢 \"ชาสมุนไพรสูตรลับ รักษาความดันสูงหายขาดใน 7 วัน ไม่ต้องกินยาอีกเลย!\"", real:false,
-   why:"มีคำว่า \"หายขาด\" \"เห็นผลใน 7 วัน\" \"ไม่ต้องกินยา\" ซึ่งเป็นคำโฆษณาเกินจริง"},
-  {t:"🏥 กรมอนามัยแนะนำ: \"ควรกินโซเดียมไม่เกิน 2,000 มิลลิกรัมต่อวัน\"", real:true,
-   why:"มาจากหน่วยงานสาธารณสุข และตรงกับคำแนะนำขององค์การอนามัยโลก"},
-  {t:"📱 โพสต์แชร์ต่อ: \"หมอไม่อยากให้คุณรู้! เกลือชมพูกินเท่าไรก็ไม่ทำให้ความดันขึ้น\"", real:false,
-   why:"เกลือทุกชนิดมีโซเดียม และไม่มีแหล่งอ้างอิงที่เชื่อถือได้ ประโยค \"หมอไม่อยากให้รู้\" เป็นสัญญาณของข่าวปลอม"},
-  {t:"🛒 สินค้าที่มีสัญลักษณ์ \"ทางเลือกสุขภาพ\" ผ่านเกณฑ์ปริมาณน้ำตาล ไขมัน และโซเดียมที่กำหนด", real:true,
-   why:"สัญลักษณ์ทางเลือกสุขภาพเป็นตราที่หน่วยงานรัฐรับรอง ใช้ช่วยเลือกซื้อได้"},
-  {t:"💊 \"ดื่มน้ำมะนาวทุกเช้า แล้วหยุดกินยาลดความดันได้เลย\"", real:false,
-   why:"ห้ามหยุดยาเอง ต้องปรึกษาแพทย์ก่อนเสมอ"},
-  {t:"💧 \"ดื่มน้ำเยอะ ๆ ช่วยล้างโซเดียมออก กินเค็มแค่ไหนก็ไม่เป็นไร\"", real:false,
-   why:"การดื่มน้ำไม่ได้ลบล้างผลของการกินเค็มเป็นประจำ ต้องลดเค็มที่อาหาร"},
-  {t:"🧂 ฉลากซอสเขียนว่า \"โซเดียมน้อยกว่าสูตรปกติ 40%\" และมีตัวเลขโซเดียมให้เทียบได้", real:true,
-   why:"เป็นการเปรียบเทียบที่ตรวจสอบได้จากฉลาก แต่ยังต้องใช้ในปริมาณน้อยเหมือนเดิม"},
-  {t:"📱 คลิปรีวิว: \"แคปซูลสมุนไพรนี้ดูดซับเกลือในร่างกาย กินเค็มได้ตามใจ\"", real:false,
-   why:"ไม่มีหลักฐานทางการแพทย์รองรับ และชวนให้กินเค็มต่อ ซึ่งเป็นสัญญาณของโฆษณาหลอก"}
+/* ================= ทักษะการรู้เท่าทันสื่อ (สำหรับกลุ่มเสี่ยง) =================
+   แบ่งเป็น 3 เรื่อง: ค้นเป็น · กรองเป็น · อ่านฉลากเป็น
+   ⚠️ ผลการค้นหา โฆษณา และฉลากในกิจกรรมเป็นตัวอย่างสมมติเพื่อการฝึก */
+const ML_INTRO = `<div class="ml-intro">
+  <div class="ml-stat"><b>3,636</b><span>มก./วัน</span></div>
+  <div><b>ทำไมต้องรู้เท่าทันสื่อ?</b> คนไทยกินโซเดียมเฉลี่ย 3,636 มก./วัน เกือบ 2 เท่าของที่แนะนำ (ไม่เกิน 2,000 มก.)
+  ข้อมูลและโฆษณาเรื่องอาหารมีอยู่ทุกที่ ถ้าเลือกเชื่อผิด อาจกินเค็มเกินโดยไม่รู้ตัว ฝึก 3 ทักษะนี้เพื่อป้องกันความดันโลหิตสูง</div>
+</div>`;
+
+const ML_MODULES = [
+  {icon:"🔎", title:"ค้นเป็น", sub:"หาข้อมูลจากแหล่งที่น่าเชื่อถือ",
+   content:`<div class="ml-card"><h4>🏛️ แหล่งข้อมูลที่น่าเชื่อถือ</h4><ul>
+      <li><b>หน่วยงานรัฐ:</b> กรมอนามัย กรมควบคุมโรค อย. (oryor.com)</li>
+      <li><b>องค์กรด้านสุขภาพ:</b> สมาคมความดันโลหิตสูงแห่งประเทศไทย สสส. ศูนย์ต่อต้านข่าวปลอม</li>
+      <li><b>โรงพยาบาลรัฐและมหาวิทยาลัย</b></li>
+      <li><b>บุคลากรสุขภาพใกล้ตัว:</b> แพทย์ พยาบาล เภสัชกร อสม. และ รพ.สต. ใกล้บ้าน</li></ul></div>
+    <div class="ml-card"><h4>🌐 ดูชื่อเว็บไซต์ให้เป็น</h4><div class="domain-list">
+      <div class="domain ok"><span class="dm"><code>.go.th</code> <code>.ac.th</code></span><span>หน่วยงานรัฐและมหาวิทยาลัย น่าเชื่อถือสูง</span></div>
+      <div class="domain mid"><span class="dm"><code>.or.th</code></span><span>องค์กรต่าง ๆ ต้องดูว่าเป็นองค์กรอะไร</span></div>
+      <div class="domain bad"><span class="dm"><code>.com</code> <code>.shop</code></span><span>ต้องตรวจสอบ และระวังชื่อเลียนแบบหน่วยงาน</span></div></div></div>
+    <div class="ml-card"><h4>🧭 5 ขั้นตอนค้นหาอย่างฉลาด</h4><ol>
+      <li>ตั้งคำถามให้ชัด เช่น "อาหารอะไรโซเดียมสูง"</li>
+      <li>พิมพ์คำค้นพร้อมชื่อหน่วยงาน เช่น "โซเดียม กรมอนามัย"</li>
+      <li>เติม <code>site:go.th</code> ท้ายคำค้น เพื่อหาเฉพาะเว็บหน่วยงานรัฐ</li>
+      <li>ข้ามลิงก์ที่มีป้าย "ได้รับการสนับสนุน" หรือ "โฆษณา"</li>
+      <li>ดูวันที่ของข้อมูล และเทียบอย่างน้อย 2 แหล่ง</li></ol></div>`,
+   acts:[
+     {title:"1.1 เลือกผลการค้นหา", hint:"👉 ค้นคำว่า \"อาหารลดความดัน\" แล้วได้ผลแบบนี้ แตะผลที่คิดว่าน่าเชื่อถือ (มี 2 ผล)", render:renderSerp},
+     {title:"1.2 แหล่งไหนน่าเชื่อถือ", hint:"👉 ตัดสินแต่ละแหล่งว่า \"น่าเชื่อถือ\" หรือ \"ต้องระวัง\"", render:renderSourceJudge},
+     {title:"ฝึกค้นจริง", hint:"👉 กดปุ่มเพื่อเปิด Google พร้อมคำค้นที่ตั้งไว้ แล้วลองใช้ 5 ขั้นตอนข้างบน", render:renderPracticeSearch}
+   ]},
+  {icon:"🧐", title:"กรองเป็น", sub:"แยกข้อมูลจริงกับโฆษณาเกินจริง",
+   content:`<div class="ml-card"><h4>📂 ข้อมูล 3 แบบ</h4><div class="info3">
+      <div class="i3 ok"><b>✅ ข้อมูลจริง</b>มีหลักฐาน มาจากแหล่งที่น่าเชื่อถือ</div>
+      <div class="i3 mid"><b>⚠️ ข้อมูลบิดเบือน</b>มีส่วนจริง แต่ตัดตอนหรือพูดเกินจริง</div>
+      <div class="i3 bad"><b>❌ ข้อมูลเท็จ/โฆษณาหลอกลวง</b>ไม่มีหลักฐาน มุ่งขายของ</div></div>
+      <p class="ml-key">💡 <b>หลักสำคัญ:</b> อาหารและอาหารเสริมไม่ใช่ยา รักษาหรือป้องกันโรคแบบวิเศษไม่ได้ วิธีป้องกันความดันสูงที่ได้ผลคือ กินลดเค็ม ออกกำลังกาย และตรวจวัดความดันสม่ำเสมอ</p></div>
+    <div class="ml-card"><h4>🚩 8 สัญญาณเตือนของโฆษณาเกินจริง</h4><ol>
+      <li>อ้างว่ารักษาหรือป้องกันโรคได้หายขาด</li><li>เห็นผลเร็วเกินจริง</li><li>บอกว่า "ธรรมชาติ ไม่มีผลข้างเคียง"</li><li>ใช้รีวิวแทนหลักฐาน</li>
+      <li>อ้างหมอแต่ไม่บอกชื่อ</li><li>เร่งให้รีบซื้อ</li><li>ไม่มีเลข อย.</li><li>เร่งให้แชร์ต่อ</li></ol></div>
+    <div class="ml-card"><h4>🤔 ถาม 5 ข้อ ก่อนเชื่อ ก่อนแชร์</h4><div class="q5">
+      <span>ใครพูด?</span><span>มีหลักฐานอะไร?</span><span>ข้อมูลเมื่อไร?</span><span>เขาได้ประโยชน์อะไร?</span><span>แหล่งอื่นพูดตรงกันไหม?</span></div></div>
+    <div class="ml-card"><h4>🔢 ตรวจเลข อย.</h4><ul>
+      <li>เลขสารบบอาหารมี <b>13 หลัก</b></li>
+      <li>ตรวจได้ทาง LINE <b>@FDATHAI</b> หรือเว็บไซต์ oryor.com</li>
+      <li>ระวังการ "สวมเลข อย." ของสินค้าอื่น</li>
+      <li>มีเลข อย. <b>ไม่ได้แปลว่ารักษาหรือป้องกันโรคได้</b></li>
+      <li>พบโฆษณาหลอกลวง แจ้งสายด่วน อย. <b>1556</b></li></ul></div>`,
+   acts:[
+     {title:"2.1 จับผิดโฆษณา", hint:"👉 แตะข้อความในโพสต์ที่เป็นสัญญาณเตือน ให้ครบ 7 จุด", render:renderAdSpot},
+     {title:"2.2 เชื่อได้หรือต้องสงสัย", hint:"👉 อ่านข้อความที่แชร์กันในโซเชียลทีละข้อ แล้วตัดสินใจ", render:el=>renderClaims(el, ML_CLAIMS, '✅ เชื่อได้', '🤔 ต้องสงสัย')}
+   ]},
+  {icon:"🏷️", title:"อ่านฉลากเป็น", sub:"เลือกอาหารลดเค็ม",
+   content:`<div class="ml-card"><h4>🔢 ตัวเลขที่ต้องจำ</h4><div class="num3">
+      <div><b>2,000</b><span>มก./วัน ไม่เกินนี้<br>(≈ เกลือ 1 ช้อนชา)</span></div>
+      <div><b>600</b><span>มก./มื้อ<br>โดยเฉลี่ย</span></div>
+      <div><b>แฝง</b><span>ในเครื่องปรุง<br>และอาหารแปรรูป</span></div></div></div>
+    <div class="ml-card"><h4>📋 อ่านฉลากโภชนาการ 5 จุด</h4><ol>
+      <li>หนึ่งหน่วยบริโภค</li><li>จำนวนหน่วยบริโภคต่อซอง</li><li>โซเดียม (มก.)</li><li>ร้อยละ Thai RDI</li><li>ส่วนประกอบ (เรียงจากมากไปน้อย)</li></ol>
+      <div class="formula">โซเดียมที่ได้จริง = โซเดียมต่อหนึ่งหน่วยบริโภค × จำนวนหน่วยที่กิน</div></div>
+    <div class="ml-card"><h4>🛒 หลักเลือกซื้อ</h4><ul>
+      <li>เทียบสินค้าประเภทเดียวกัน</li><li>คิดให้ครบทั้งซอง</li><li>ใส่เครื่องปรุงแค่ครึ่งซอง</li>
+      <li>"ลดโซเดียม" ไม่ได้แปลว่าไม่มีโซเดียม</li>
+      <li>สัญลักษณ์ทางเลือกสุขภาพช่วยเลือกได้ แต่ยังควรดูตัวเลขบนฉลาก</li></ul></div>`,
+   acts:[
+     {title:"ฉลากแตะดูคำอธิบาย", hint:"👉 แตะแต่ละแถวของฉลาก เพื่อดูว่าหมายถึงอะไร", render:renderLabelHotspots},
+     {title:"เครื่องคิดโซเดียม", hint:"👉 กรอกตัวเลขจากซองจริง ระบบจะเทียบกับโควตาต่อมื้อและต่อวัน", render:renderSodiumCalc},
+     {title:"3.1 เปรียบเทียบฉลาก", hint:"👉 แต่ละข้อ เลือกสินค้าที่ได้โซเดียมน้อยกว่าเมื่อกินหมด", render:renderLabelQuiz},
+     {title:"หาโซเดียมแฝงในส่วนประกอบ", hint:"👉 แตะส่วนประกอบที่มีโซเดียม ให้ครบ 4 อย่าง", render:renderHiddenSodium}
+   ]}
 ];
+
+const ML_SERP = [
+  {ad:true, title:"ชาสมุนไพร \"ความดันดี\" ลดความดันใน 7 วัน ลด 50% วันนี้!", url:"www.kwamdundee.shop",
+   snip:"สูตรธรรมชาติ ไม่ต้องลดเค็มก็ได้ผล สั่งเลยวันนี้ ส่งฟรี...", ok:false,
+   why:"เป็นโฆษณา (มีป้าย \"ได้รับการสนับสนุน\") เว็บ .shop และอ้างว่าเห็นผลเร็วเกินจริง"},
+  {title:"กินอย่างไรห่างไกลความดันโลหิตสูง ลดเค็ม เพิ่มผักผลไม้", url:"anamai.moph.go.th",
+   snip:"แนะนำให้กินโซเดียมไม่เกิน 2,000 มิลลิกรัมต่อวัน เลือกอาหารสด ลดอาหารแปรรูป...", ok:true,
+   why:"เว็บไซต์กรมอนามัย (.go.th) หน่วยงานรัฐด้านสุขภาพโดยตรง"},
+  {title:"10 อาหารลดความดันที่หมอไม่อยากให้คุณรู้! ข้อ 7 ช็อกมาก", url:"www.health-secret-news.com",
+   snip:"กินแค่นี้ความดันลดทันที ไม่ต้องพึ่งหมอ แชร์ด่วนก่อนถูกลบ...", ok:false,
+   why:"พาดหัวล่อให้คลิก อ้างว่าหมอปิดบัง เร่งให้แชร์ และไม่บอกแหล่งอ้างอิง"},
+  {title:"ลดเค็ม ลดโรค ป้องกันความดันโลหิตสูง", url:"ddc.moph.go.th",
+   snip:"วิธีลดการกินเกลือและโซเดียมในชีวิตประจำวัน สำหรับคนทั่วไปและกลุ่มเสี่ยง...", ok:true,
+   why:"เว็บไซต์กรมควบคุมโรค (.go.th) หน่วยงานรัฐด้านการป้องกันโรค"}
+];
+
+const ML_SOURCES = [
+  {t:"🏛️ เว็บไซต์กรมอนามัย (anamai.moph.go.th)", ok:true, why:"หน่วยงานรัฐด้านสุขภาพ เว็บ .go.th"},
+  {t:"🛍️ เพจขายสมุนไพร \"ลดความดันธรรมชาติ\" ที่มีรีวิวลูกค้าเยอะ", ok:false, why:"มุ่งขายสินค้า และใช้รีวิวแทนหลักฐาน"},
+  {t:"💊 เภสัชกรที่ร้านยาใกล้บ้าน หรือ อสม. ในชุมชน", ok:true, why:"บุคลากรสุขภาพใกล้ตัว ถามได้โดยตรง"},
+  {t:"🌐 เว็บไซต์ชื่อคล้ายหน่วยงาน เช่น anamai-healthy.shop", ok:false, why:"ชื่อเลียนแบบหน่วยงาน และเป็น .shop ไม่ใช่ .go.th"},
+  {t:"📱 ข้อความส่งต่อในไลน์กลุ่ม ที่ไม่บอกว่าใครเขียน", ok:false, why:"ไม่รู้แหล่งที่มา ตรวจสอบไม่ได้"},
+  {t:"🩺 สมาคมความดันโลหิตสูงแห่งประเทศไทย", ok:true, why:"องค์กรวิชาชีพด้านความดันโลหิตสูงโดยตรง"}
+];
+
+const ML_SEARCHES = ["อาหารลดเค็ม site:go.th", "โซเดียม กรมอนามัย", "ตรวจเลข อย. ผลิตภัณฑ์อาหาร"];
+
+// sign = สัญญาณเตือนที่ข้อความนั้นแสดง (null = ข้อความปกติ)
+const ML_AD = [
+  {t:"🌿 ชาสมุนไพร \"ความดันดี\"", sign:null},
+  {t:"ป้องกันและรักษาความดันสูงได้หายขาด!", sign:"อ้างว่ารักษาหรือป้องกันโรคได้หายขาด"},
+  {t:"ดื่มแค่ 3 วัน เห็นผลทันที", sign:"เห็นผลเร็วเกินจริง"},
+  {t:"สมุนไพรธรรมชาติ 100% ไม่มีผลข้างเคียง", sign:"อ้างว่าธรรมชาติ ไม่มีผลข้างเคียง"},
+  {t:"1 กล่องมี 20 ซอง ชงกับน้ำอุ่น 1 แก้ว", sign:null},
+  {t:"รีวิวจริงจากลูกค้ากว่า 10,000 คน ⭐⭐⭐⭐⭐", sign:"ใช้รีวิวแทนหลักฐาน"},
+  {t:"คุณหมอแนะนำให้ดื่มทุกวัน", sign:"อ้างหมอแต่ไม่บอกชื่อ"},
+  {t:"โปรวันนี้วันเดียว! เหลือ 5 กล่องสุดท้าย", sign:"เร่งให้รีบซื้อ"},
+  {t:"แชร์โพสต์นี้ ลุ้นรับฟรี 1 กล่อง", sign:"เร่งให้แชร์ต่อ"}
+];
+
+const ML_CLAIMS = [
+  {t:"🧂 \"เกลือชมพูหิมาลัยไม่มีโซเดียม กินได้ไม่จำกัด\"", real:false,
+   why:"เกลือชมพูมีโซเดียมใกล้เคียงเกลือทั่วไป ต้องจำกัดปริมาณเหมือนกัน"},
+  {t:"🫙 \"ซอสสูตรลดโซเดียม 40% ก็ยังมีโซเดียม ควรใช้ในปริมาณน้อย\"", real:true,
+   why:"ลดโซเดียมไม่ได้แปลว่าไม่มีโซเดียม ยังต้องใช้แต่น้อย"},
+  {t:"🍋 \"ดื่มน้ำมะนาวทุกเช้า ป้องกันความดันสูงได้ 100% ไม่ต้องลดเค็ม\"", real:false,
+   why:"ไม่มีอาหารใดป้องกันโรคได้ 100% และไม่มีอะไรทดแทนการลดเค็มได้"},
+  {t:"🏛️ \"กรมอนามัยแนะนำ กินโซเดียมไม่เกิน 2,000 มก. ต่อวัน\"", real:true,
+   why:"มาจากหน่วยงานสาธารณสุข และตรงกับคำแนะนำขององค์การอนามัยโลก"},
+  {t:"✨ \"ผงชูรสไม่เค็ม จึงไม่มีโซเดียม\"", real:false,
+   why:"ผงชูรสคือโมโนโซเดียมกลูตาเมต มีโซเดียมแม้ไม่มีรสเค็ม"},
+  {t:"🔢 \"ผลิตภัณฑ์นี้มีเลข อย. แปลว่าป้องกันโรคความดันได้จริง\"", real:false,
+   why:"เลข อย. บอกว่าผลิตถูกต้องตามกฎหมาย ไม่ได้รับรองว่ารักษาหรือป้องกันโรคได้"}
+];
+
+const ML_LABEL = {
+  product:"ขนมปังกรอบรสชีส (ฉลากตัวอย่าง)",
+  rows:[
+    {k:"หนึ่งหน่วยบริโภค", v:"1/2 ห่อ (30 กรัม)", why:"ปริมาณที่ผู้ผลิตแนะนำให้กินต่อครั้ง ตัวเลขทั้งหมดบนฉลากคิดจากปริมาณนี้"},
+    {k:"จำนวนหน่วยบริโภคต่อห่อ", v:"2", why:"ทั้งห่อแบ่งกินได้กี่ครั้ง ถ้ากินหมดห่อต้องคูณตัวเลขด้วยจำนวนนี้"},
+    {k:"โซเดียม", v:"220 มก.", why:"ปริมาณโซเดียมต่อหนึ่งหน่วยบริโภค ถ้ากินหมดห่อจะได้ 220 × 2 = 440 มก."},
+    {k:"ร้อยละ Thai RDI", v:"9%", why:"เทียบกับปริมาณโซเดียมที่ฉลากใช้อ้างอิงต่อวัน (Thai RDI 2,400 มก.) ยิ่งสูงยิ่งเค็ม แต่เป้าหมายลดเค็มคือไม่เกิน 2,000 มก."},
+    {k:"ส่วนประกอบ", v:"แป้งสาลี, น้ำมันพืช, ผงชีส, เกลือ, ...", why:"เรียงจากมากไปน้อย ถ้าเกลือ ซีอิ๊ว หรือผงปรุงรสอยู่ลำดับต้น ๆ แปลว่าใส่มาก"}
+  ]
+};
+
+const ML_COMPARE = [
+  {q:"ข้อ 1: ซอสปรุงรส ใช้ 1 ช้อนโต๊ะ เลือกขวดไหน?", opts:[
+    {name:"ซอส A สูตรลดโซเดียม", serving:"1 ช้อนโต๊ะ", servings:1, sodium:600},
+    {name:"ซอส B สูตรปกติ", serving:"1 ช้อนโต๊ะ", servings:1, sodium:1000}]},
+  {q:"ข้อ 2: ขนมกรุบกรอบ กินหมดถุง เลือกถุงไหน?", trap:true, opts:[
+    {name:"ขนม A", serving:"1/4 ถุง", servings:4, sodium:150},
+    {name:"ขนม B", serving:"1 ถุง", servings:1, sodium:400}]},
+  {q:"ข้อ 3: ปลากระป๋อง กินหมดกระป๋อง เลือกแบบไหน?", opts:[
+    {name:"ปลาทูน่าในน้ำแร่", serving:"1 กระป๋อง", servings:1, sodium:300},
+    {name:"ปลาซาร์ดีนในซอสมะเขือเทศ", serving:"1/2 กระป๋อง", servings:2, sodium:350}]}
+];
+
+const ML_INGREDIENTS = {
+  product:"บะหมี่กึ่งสำเร็จรูป (ส่วนประกอบตัวอย่าง)",
+  items:[
+    {t:"แป้งสาลี"}, {t:"น้ำมันปาล์ม"},
+    {t:"เกลือ", na:"เกลือคือโซเดียมคลอไรด์ แหล่งโซเดียมหลัก"},
+    {t:"ผงชูรส (โมโนโซเดียมกลูตาเมต)", na:"ผงชูรสมีโซเดียม แม้ไม่มีรสเค็ม"},
+    {t:"น้ำตาล"},
+    {t:"ซีอิ๊ว", na:"ซีอิ๊วทำจากถั่วเหลืองหมักเกลือ โซเดียมสูง"},
+    {t:"พริกป่น"},
+    {t:"ผงฟู (โซเดียมไบคาร์บอเนต)", na:"ผงฟูมีโซเดียม พบในขนมปังและขนมอบ"},
+    {t:"ต้นหอมอบแห้ง"}
+  ]
+};
 
 const CHOICES = [
   {place:"🍜 ร้านก๋วยเตี๋ยว", opts:[
@@ -1314,7 +1558,7 @@ const FIND_QUESTIONS = [
    a:"ผลิตภัณฑ์ผ่านเกณฑ์ปริมาณน้ำตาล ไขมัน และโซเดียมที่เหมาะสม เมื่อเทียบในกลุ่มเดียวกัน"},
   {q:"ถ้าต้องการปรึกษาข้อมูลสุขภาพทางโทรศัพท์ โทรสายด่วนหมายเลขใด?", where:"ทักษะการเข้าถึงข้อมูล → แหล่งข้อมูลที่เชื่อถือได้", skill:1,
    a:"สายด่วน 1422 ของกรมควบคุมโรค"},
-  {q:"คำโฆษณาแบบใดที่ควรสงสัยว่าเกินจริง?", where:"ทักษะการรู้เท่าทันสื่อ → จริงหรือหลอก?", skill:3,
+  {q:"คำโฆษณาแบบใดที่ควรสงสัยว่าเกินจริง?", where:"ทักษะการรู้เท่าทันสื่อ → กรองเป็น: 8 สัญญาณเตือน", skill:3,
    a:"อ้างว่า \"หายขาด\" \"เห็นผลใน 7 วัน\" หรือ \"ไม่ต้องกินยา\""},
   {q:"สั่งอาหารตามสั่งอย่างไรให้เค็มน้อย? บอกมา 2 วิธี", where:"ทักษะการสื่อสาร → อินโฟกราฟิก \"ร้านตามสั่ง สั่งอย่างไรให้เค็มน้อย\"", skill:2,
    a:"เช่น ขอปรุงน้อย, ไม่ใส่ผงชูรส, ขอตักแห้ง ๆ, ไม่เอาน้ำจิ้ม/น้ำปลาพริก"}
@@ -1665,6 +1909,13 @@ function buildTabs(){
     const pane = document.createElement('div');
     pane.className='tab-pane'+(idx===0?' active':'');
     pane.id = 'tabpane-'+idx;
+    if(SKILL_MODULES[idx]){
+      buildModulePane(pane, t, idx, media, SKILL_MODULES[idx]);
+      paneWrap.appendChild(pane);
+      renderModuleActs(idx, SKILL_MODULES[idx]);
+      renderCheck(idx);
+      return;
+    }
     pane.innerHTML = `
       <div class="glass" style="background:linear-gradient(160deg, ${t.color}33, ${t.colorD}22); box-shadow:none;">
         <div class="tab-icon">${t.icon}</div>
@@ -1694,6 +1945,38 @@ function buildTabs(){
     act.render(document.getElementById('act-'+idx));
     renderCheck(idx);
   });
+}
+
+// ทักษะที่แบ่งเป็นเรื่องย่อย: แต่ละเรื่อง = 1 ขั้น มีสาระ + กิจกรรมในขั้นเดียวกัน
+const SKILL_MODULES = {3: {intro: ML_INTRO, modules: ML_MODULES}};
+
+function buildModulePane(pane, t, idx, media, spec){
+  const steps = spec.modules.map((m,mi)=>`<div class="step">
+      <div class="step-head"><span class="step-num">${mi+2}</span>${m.icon} ${m.title}: ${m.sub}</div>
+      ${m.content}
+      ${m.acts.map((a,ai)=>`<div class="step-subhead">🎮 ${a.title}</div>
+        <p class="step-hint">${a.hint}</p>
+        <div class="ml-act" id="ml-${idx}-${mi}-${ai}"></div>`).join('')}
+    </div>`).join('');
+  pane.innerHTML = `
+    <div class="glass" style="box-shadow:none;">
+      <div class="tab-icon">${t.icon}</div>
+      <div class="tab-title">${t.title}<br><span style="font-size:0.9rem; font-weight:normal; opacity:0.8;">${t.sub}</span></div>
+      ${spec.intro || ''}
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span>🎬 ดูคลิป</div>
+        ${renderVideoSlot(media.video)}
+      </div>
+      ${steps}
+      <div class="step">
+        <div class="step-head"><span class="step-num">${spec.modules.length+2}</span>✅ เช็กความเข้าใจ</div>
+        <div id="check-${idx}"></div>
+      </div>
+    </div>`;
+}
+
+function renderModuleActs(idx, spec){
+  spec.modules.forEach((m,mi)=>m.acts.forEach((a,ai)=>a.render(document.getElementById(`ml-${idx}-${mi}-${ai}`))));
 }
 
 function showTab(idx){
@@ -1788,7 +2071,7 @@ const ACTIVITIES = [
   {title:"โซเดียมซ่อนอยู่ที่ไหน?", hint:"👉 แตะการ์ดเครื่องปรุงแต่ละใบ เพื่อดูว่ามีโซเดียมกี่มิลลิกรัม", render:renderSodiumCards},
   {title:"นักสืบฉลาก", hint:"👉 อ่านฉลากแล้วคำนวณ: โซเดียมต่อหนึ่งหน่วยบริโภค × จำนวนหน่วยบริโภคต่อซอง จากนั้นเปรียบเทียบ 3 ยี่ห้อ", render:renderLabelTask},
   {title:"บทสนทนาเลือกตอบ", hint:"👉 เลือกประโยคที่เหมาะสมที่สุดในแต่ละสถานการณ์", render:renderDialogues},
-  {title:"จริงหรือหลอก?", hint:"👉 อ่านโฆษณาหรือโพสต์ทีละข้อ แล้วตัดสินว่าเชื่อได้หรือหลอก", render:renderTrueFake},
+  null, // ทักษะการรู้เท่าทันสื่อใช้ ML_MODULES แทน
   {title:"Checkเค็ม ใน LINE OA", hint:"👉 ถ่ายรูปอาหารที่กินวันนี้ แล้วส่งให้ Checkเค็ม ทาง LINE", render:renderCheckKhem},
   {title:"เลือกให้ใช่", hint:"👉 ในแต่ละร้าน เลือกทางที่คิดว่าโซเดียมน้อยกว่า", render:renderChoices}
 ];
@@ -1913,33 +2196,232 @@ function renderDialogues(el){
   });
 }
 
-function renderTrueFake(el){
+// ตัดสินข้อความทีละข้อ: items = [{t, real, why}], ปุ่มเชื่อได้ (yes) / ไม่ควรเชื่อ (no)
+function renderClaims(el, items, yesLabel, noLabel){
   let i = 0, score = 0;
   const show = ()=>{
-    if(i >= TF_ITEMS.length){
-      el.innerHTML = `<div class="tf-card">🏆 คุณตอบถูก ${score}/${TF_ITEMS.length} ข้อ<br>${score===TF_ITEMS.length ? '🎉 รู้เท่าทันสื่อสุด ๆ!' : 'ทบทวนเหตุผลแล้วลองใหม่ได้นะ'}</div>
+    if(i >= items.length){
+      el.innerHTML = `<div class="tf-card">🏆 คุณตอบถูก ${score}/${items.length} ข้อ<br>${score===items.length ? '🎉 รู้เท่าทันสื่อสุด ๆ!' : 'ทบทวนเหตุผลแล้วลองใหม่ได้นะ'}</div>
         <div class="tf-btns"><button type="button" class="btn-green">🔄 เล่นอีกครั้ง</button></div>`;
       el.querySelector('.tf-btns button').onclick = ()=>{ i = 0; score = 0; show(); };
       return;
     }
-    const it = TF_ITEMS[i];
-    el.innerHTML = `<div class="tf-count">ข้อที่ ${i+1} จาก ${TF_ITEMS.length}</div>
+    const it = items[i];
+    el.innerHTML = `<div class="tf-count">ข้อที่ ${i+1} จาก ${items.length}</div>
       <div class="tf-card">${it.t}</div>
-      <div class="tf-btns"><button type="button" class="btn-green" data-ans="1">✅ เชื่อได้</button><button type="button" data-ans="0">❌ หลอก</button></div>
+      <div class="tf-btns"><button type="button" class="btn-green" data-ans="1">${yesLabel}</button><button type="button" data-ans="0">${noLabel}</button></div>
       <div class="act-feedback"></div>`;
     const fb = el.querySelector('.act-feedback');
     el.querySelectorAll('[data-ans]').forEach(b=>{
       b.onclick = ()=>{
         const ok = (b.dataset.ans === '1') === it.real;
         if(ok) score++;
-        setFeedback(fb, ok ? 'ok' : 'bad', `${ok ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูก'} ${it.real ? 'ข้อนี้เชื่อได้:' : 'ข้อนี้หลอก:'} ${it.why}`);
+        setFeedback(fb, ok ? 'ok' : 'bad', `${ok ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูก'} ${it.real ? 'ข้อนี้เชื่อได้:' : 'ข้อนี้ต้องสงสัย:'} ${it.why}`);
         const btns = el.querySelector('.tf-btns');
-        btns.innerHTML = `<button type="button" class="btn-green">${i === TF_ITEMS.length-1 ? '🏁 ดูผลรวม' : 'ข้อต่อไป ➡'}</button>`;
+        btns.innerHTML = `<button type="button" class="btn-green">${i === items.length-1 ? '🏁 ดูผลรวม' : 'ข้อต่อไป ➡'}</button>`;
         btns.querySelector('button').onclick = ()=>{ i++; show(); };
       };
     });
   };
   show();
+}
+
+/* ---------- ทักษะการรู้เท่าทันสื่อ: กิจกรรม ---------- */
+// 1.1 ผลการค้นหาจำลอง: แตะผลใดก็ได้เพื่อดูคำตัดสิน ต้องเจอผลที่น่าเชื่อถือให้ครบ
+function renderSerp(el){
+  const need = ML_SERP.filter(r=>r.ok).length;
+  el.innerHTML = `<div class="serp">
+      <div class="serp-bar">🔍 อาหารลดความดัน</div>
+      ${ML_SERP.map((r,i)=>`<div class="serp-item" role="button" tabindex="0" data-i="${i}">
+        ${r.ad ? '<span class="serp-ad">ได้รับการสนับสนุน</span>' : ''}
+        <div class="serp-url">${r.url}</div><div class="serp-title">${r.title}</div><div class="serp-snip">${r.snip}</div>
+        <div class="serp-verdict"></div>
+      </div>`).join('')}
+    </div>
+    <div class="act-feedback"></div>
+    <p class="act-note">* ผลการค้นหาจำลอง ข้อความสมมติเพื่อการฝึก</p>`;
+  const fb = el.querySelector('.act-feedback'), found = new Set();
+  el.querySelectorAll('.serp-item').forEach(item=>{
+    const pick = ()=>{
+      const r = ML_SERP[+item.dataset.i];
+      item.classList.add(r.ok ? 'ok' : 'bad');
+      item.querySelector('.serp-verdict').innerHTML = `${r.ok ? '✅ น่าเชื่อถือ' : '⚠️ ต้องระวัง'}: ${r.why}`;
+      if(r.ok) found.add(item.dataset.i);
+      setFeedback(fb, found.size===need ? 'ok' : 'info', found.size===need
+        ? `🎉 เจอแหล่งน่าเชื่อถือครบ ${need} ผลแล้ว สังเกตว่าทั้งคู่เป็นเว็บ .go.th`
+        : `เจอแหล่งน่าเชื่อถือแล้ว ${found.size}/${need} ผล`);
+    };
+    item.onclick = pick;
+    item.onkeydown = e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); pick(); } };
+  });
+}
+
+// 1.2 ตัดสินแหล่งข้อมูลทีละแหล่ง
+function renderSourceJudge(el){
+  el.innerHTML = `<div class="judge-list">${ML_SOURCES.map((s,i)=>`<div class="judge-row" data-i="${i}">
+      <div class="judge-t">${s.t}</div>
+      <div class="judge-btns"><button type="button" class="btn-green mini-action" data-ok="1">👍 น่าเชื่อถือ</button><button type="button" class="mini-action" data-ok="0">⚠️ ต้องระวัง</button></div>
+      <div class="judge-why"></div>
+    </div>`).join('')}</div>
+    <div class="act-feedback"></div>`;
+  let done = 0, score = 0;
+  el.querySelectorAll('.judge-row').forEach(row=>{
+    const s = ML_SOURCES[+row.dataset.i];
+    row.querySelectorAll('[data-ok]').forEach(b=>{
+      b.onclick = ()=>{
+        const right = (b.dataset.ok === '1') === s.ok;
+        done++; if(right) score++;
+        row.classList.add(right ? 'ok' : 'bad');
+        row.querySelector('.judge-btns').remove();
+        row.querySelector('.judge-why').textContent = `${right ? '✅ ถูกต้อง' : '❌ ยังไม่ถูก'} ข้อนี้${s.ok ? 'น่าเชื่อถือ' : 'ต้องระวัง'}: ${s.why}`;
+        if(done === ML_SOURCES.length) setFeedback(el.querySelector('.act-feedback'), score===done ? 'ok' : 'info', `คุณตัดสินถูก ${score}/${done} แหล่ง`);
+      };
+    });
+  });
+}
+
+function renderPracticeSearch(el){
+  el.innerHTML = `<div class="tool-actions" style="margin-top:0">${ML_SEARCHES.map(q=>
+    `<a class="btn-gray search-link" href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">🔍 ${q}</a>`).join('')}</div>`;
+}
+
+// 2.1 แตะข้อความในโพสต์ที่เป็นสัญญาณเตือน
+function renderAdSpot(el){
+  const need = ML_AD.filter(a=>a.sign).length;
+  el.innerHTML = `<div class="ad-post">
+      <div class="ad-head"><span class="ad-avatar">🌿</span><div><b>ร้านสมุนไพรความดันดี</b><small>ได้รับการสนับสนุน · 🌐</small></div></div>
+      ${ML_AD.map((a,i)=>`<button type="button" class="ad-line" data-i="${i}">${a.t}</button>`).join('')}
+    </div>
+    <div class="ad-count">เจอแล้ว <b>0</b>/${need} จุด</div>
+    <div class="act-feedback"></div>
+    <p class="act-note">* โพสต์โฆษณาสมมติเพื่อการฝึก</p>`;
+  const fb = el.querySelector('.act-feedback'), found = new Set();
+  el.querySelectorAll('.ad-line').forEach(b=>{
+    b.onclick = ()=>{
+      const a = ML_AD[+b.dataset.i];
+      if(!a.sign){ setFeedback(fb, 'info', `"${a.t}" เป็นข้อมูลปกติ ไม่ใช่สัญญาณเตือน`); return; }
+      if(found.has(b.dataset.i)) return;
+      found.add(b.dataset.i);
+      b.classList.add('found');
+      b.insertAdjacentHTML('beforeend', `<span class="ad-sign">🚩 ${a.sign}</span>`);
+      el.querySelector('.ad-count b').textContent = found.size;
+      setFeedback(fb, found.size===need ? 'ok' : 'info', found.size===need
+        ? `🎉 ครบ ${need} จุดแล้ว! ยังมีสัญญาณที่ 8 ที่มองไม่เห็น: โพสต์นี้<b>ไม่มีเลข อย.</b> เลย`
+        : `🚩 ${a.sign}`);
+    };
+  });
+}
+
+// ฉลากโภชนาการ: แตะแต่ละแถวเพื่อดูคำอธิบาย
+function renderLabelHotspots(el){
+  el.innerHTML = `<div class="label-wrap">
+      <div class="nutri-label">
+        <div class="nl-title">ข้อมูลโภชนาการ</div>
+        <div class="nl-product">${ML_LABEL.product}</div>
+        ${ML_LABEL.rows.map((r,i)=>`<button type="button" class="nl-row nl-hot" data-i="${i}"><span>${r.k}</span><b>${r.v}</b></button>`).join('')}
+      </div>
+      <div class="label-q"><div class="hot-explain act-feedback info">👆 แตะแถวบนฉลากเพื่อดูคำอธิบาย</div>
+        <div class="ad-count">ดูแล้ว <b>0</b>/${ML_LABEL.rows.length} จุด</div></div>
+    </div>`;
+  const seen = new Set(), box = el.querySelector('.hot-explain');
+  el.querySelectorAll('.nl-hot').forEach(b=>{
+    b.onclick = ()=>{
+      const r = ML_LABEL.rows[+b.dataset.i];
+      el.querySelectorAll('.nl-hot').forEach(x=>x.classList.toggle('active', x===b));
+      b.classList.add('seen'); seen.add(b.dataset.i);
+      box.innerHTML = `<b>${r.k}:</b> ${r.why}`;
+      el.querySelector('.ad-count b').textContent = seen.size;
+    };
+  });
+}
+
+// เครื่องคิดโซเดียม: เทียบกับ 600 มก./มื้อ และ 2,000 มก./วัน
+function renderSodiumCalc(el){
+  el.innerHTML = `<div class="calc-inputs">
+      <div class="form-row"><label>โซเดียมต่อหนึ่งหน่วยบริโภค (มก.)</label><input type="number" class="act-input" inputmode="numeric" min="0" data-k="mg" placeholder="เช่น 750"></div>
+      <div class="form-row"><label>จำนวนหน่วยบริโภคที่กิน</label><input type="number" class="act-input" inputmode="decimal" min="0" step="0.5" data-k="n" value="1"></div>
+    </div>
+    <div class="tool-total">
+      <div>ได้โซเดียมจริง: <span class="tt-num">0</span> มก.</div>
+      <div class="calc-row"><span>เทียบโควตา 1 มื้อ (600 มก.)</span><span class="meter"><span class="meter-fill lvl-ok" data-m="meal" style="width:0%"></span></span><b data-p="meal">0%</b></div>
+      <div class="calc-row"><span>เทียบโควตาทั้งวัน (2,000 มก.)</span><span class="meter"><span class="meter-fill lvl-ok" data-m="day" style="width:0%"></span></span><b data-p="day">0%</b></div>
+      <div class="dt-msg">กรอกตัวเลขจากฉลากได้เลย</div>
+    </div>`;
+  const mg = el.querySelector('[data-k=mg]'), n = el.querySelector('[data-k=n]');
+  const update = ()=>{
+    const total = Math.max(0, Number(mg.value)||0) * Math.max(0, Number(n.value)||0);
+    el.querySelector('.tt-num').textContent = fmt(Math.round(total));
+    [['meal',600],['day',2000]].forEach(([k,quota])=>{
+      const pct = total/quota*100, fill = el.querySelector(`[data-m=${k}]`);
+      fill.style.width = Math.min(100,pct) + '%';
+      fill.className = 'meter-fill ' + meterLevel(pct,70,100);
+      el.querySelector(`[data-p=${k}]`).textContent = Math.round(pct) + '%';
+    });
+    el.querySelector('.dt-msg').textContent =
+      !total ? 'กรอกตัวเลขจากฉลากได้เลย'
+      : total <= 600 ? '🟢 ไม่เกินโควตา 1 มื้อ'
+      : total <= 2000 ? `🟡 เกินโควตา 1 มื้อแล้ว (${fmt(Math.round(total))} มก.) มื้ออื่นต้องเค็มน้อยลง`
+      : `🔴 เกินโควตาทั้งวันแล้ว ลองลดปริมาณหรือเลือกสินค้าอื่น`;
+  };
+  mg.oninput = update; n.oninput = update;
+}
+
+// 3.1 เปรียบเทียบฉลาก 3 ข้อ
+function renderLabelQuiz(el){
+  el.innerHTML = ML_COMPARE.map((c,ci)=>`<div class="choice-block" data-c="${ci}">
+      <div class="choice-place">${c.q}</div>
+      <div class="compare-grid">${c.opts.map((p,oi)=>`<div class="compare-card" role="button" tabindex="0" data-o="${oi}">
+        <div class="cc-name">${p.name}</div>
+        <div class="nl-row"><span>หนึ่งหน่วยบริโภค</span><b>${p.serving}</b></div>
+        <div class="nl-row"><span>จำนวนหน่วยบริโภค</span><b>${p.servings}</b></div>
+        <div class="nl-row nl-hl"><span>โซเดียม</span><b>${fmt(p.sodium)} มก.</b></div>
+        <div class="cc-total"></div></div>`).join('')}</div>
+      <div class="act-feedback"></div>
+    </div>`).join('') + '<p class="act-note">* ฉลากตัวอย่างเพื่อการเรียนรู้</p>';
+  el.querySelectorAll('.choice-block').forEach(block=>{
+    const c = ML_COMPARE[+block.dataset.c], totals = c.opts.map(p=>p.sodium*p.servings);
+    const best = totals.indexOf(Math.min(...totals));
+    let done = false;
+    block.querySelectorAll('.compare-card').forEach(card=>{
+      const pick = ()=>{
+        if(done) return; done = true;
+        const oi = +card.dataset.o;
+        block.querySelectorAll('.compare-card').forEach((x,k)=>{
+          x.querySelector('.cc-total').textContent = `กินหมด = ${fmt(c.opts[k].sodium)} × ${c.opts[k].servings} = ${fmt(totals[k])} มก.`;
+          if(k === best) x.classList.add('correct');
+        });
+        if(oi !== best) card.classList.add('wrong');
+        setFeedback(block.querySelector('.act-feedback'), oi===best ? 'ok' : 'bad',
+          `${oi===best ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูก'} ${c.opts[best].name} ได้โซเดียมน้อยกว่า (${fmt(totals[best])} มก.)${c.trap ? ' ข้อนี้หลอก: ตัวเลขต่อหน่วยบริโภคน้อยกว่า ไม่ได้แปลว่าทั้งถุงน้อยกว่า' : ''}`);
+      };
+      card.onclick = pick;
+      card.onkeydown = e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); pick(); } };
+    });
+  });
+}
+
+// หาโซเดียมแฝงในส่วนประกอบ
+function renderHiddenSodium(el){
+  const need = ML_INGREDIENTS.items.filter(x=>x.na).length;
+  el.innerHTML = `<div class="ingr-box"><div class="ingr-title">ส่วนประกอบ: ${ML_INGREDIENTS.product}</div>
+      <div class="ingr-list">${ML_INGREDIENTS.items.map((x,i)=>`<button type="button" class="ingr" data-i="${i}">${x.t}</button>`).join('')}</div></div>
+    <div class="ad-count">เจอแล้ว <b>0</b>/${need} อย่าง</div>
+    <div class="act-feedback"></div>`;
+  const fb = el.querySelector('.act-feedback'), found = new Set();
+  el.querySelectorAll('.ingr').forEach(b=>{
+    b.onclick = ()=>{
+      const x = ML_INGREDIENTS.items[+b.dataset.i];
+      if(!x.na){
+        b.classList.add('miss'); setTimeout(()=>b.classList.remove('miss'), 600);
+        setFeedback(fb, 'info', `"${x.t}" ไม่ใช่แหล่งโซเดียมหลัก ลองหาใหม่`); return;
+      }
+      found.add(b.dataset.i); b.classList.add('found');
+      el.querySelector('.ad-count b').textContent = found.size;
+      setFeedback(fb, found.size===need ? 'ok' : 'info', found.size===need
+        ? '🎉 ครบแล้ว! โซเดียมแฝงอยู่ได้หลายชื่อ อ่านส่วนประกอบทุกครั้งก่อนซื้อ'
+        : `🧂 ${x.na}`);
+    };
+  });
 }
 
 const CHECK_KHEM_URL = "https://lin.ee/oliySd9";
