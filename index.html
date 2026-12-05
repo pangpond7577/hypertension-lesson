@@ -790,6 +790,39 @@ button.nl-hot.active{ background:var(--yellow); }
 .tip-card{ background:var(--card-solid); border-left:6px solid var(--green); border-radius:14px; padding:10px 14px; margin-top:10px; box-shadow:var(--shadow-sm); }
 .tip-card p{ margin:4px 0 8px; }
 
+/* ---------- ทักษะการตัดสินใจ ---------- */
+.hint-p{ margin:0 0 10px; color:var(--ink-soft); }
+.rp-list{ display:grid; gap:8px; }
+.rp-item{ display:flex; gap:12px; align-items:flex-start; background:var(--soft); border-radius:14px; padding:10px 12px; line-height:1.5; }
+.rp-item > span{ font-size:1.6rem; line-height:1.2; }
+.base-days{ display:grid; grid-template-columns:repeat(auto-fill, minmax(110px,1fr)); gap:8px; }
+.base-day small{ display:block; color:var(--ink-soft); font-size:0.95rem; }
+.base-day .act-input{ width:100%; }
+.menu-picks{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); }
+.swap-list{ display:grid; gap:10px; }
+.swap-row{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto; gap:10px; align-items:center; background:var(--card-solid); border-radius:16px; padding:10px 14px; box-shadow:var(--shadow-sm); }
+.swap-row.chosen{ background:var(--green-soft); }
+.swap-from, .swap-to{ line-height:1.4; }
+.swap-from small, .swap-to small{ display:block; color:var(--ink-soft); font-size:0.95rem; }
+.swap-from b, .swap-to b, .swap-from span, .swap-to span{ display:block; }
+.swap-from span{ color:var(--red-d); font-weight:700; }
+.swap-to span{ color:var(--green-text); font-weight:700; }
+.swap-arrow{ font-size:1.3rem; }
+.goal-card{ max-width:420px; margin:0 auto; text-align:center; border-radius:24px; padding:20px 18px; background:linear-gradient(160deg, #E3F7E8 0%, #FFF5CC 100%); box-shadow:var(--shadow); }
+.gc-top{ font-weight:700; color:var(--green-text); font-size:1.1rem; }
+.gc-name{ font-size:1.3rem; font-weight:700; margin:6px 0 10px; }
+.gc-nums{ display:flex; justify-content:center; align-items:center; gap:12px; font-size:1.8rem; font-weight:700; }
+.gc-nums span:first-child{ color:var(--ink-soft); text-decoration:line-through; text-decoration-thickness:2px; }
+.gc-target{ color:var(--green-text); font-size:2.4rem; }
+.gc-unit{ color:var(--ink-soft); margin-bottom:8px; }
+.gc-list{ text-align:left; display:inline-block; margin:6px auto 12px; padding-left:1.3em; }
+.goal-card.present{ position:fixed; inset:0; z-index:50; max-width:none; border-radius:0; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:24px; }
+.goal-card.present .gc-top{ font-size:1.6rem; }
+.goal-card.present .gc-name{ font-size:2.2rem; }
+.goal-card.present .gc-nums{ font-size:3rem; }
+.goal-card.present .gc-target{ font-size:4.4rem; }
+.goal-card.present .gc-list{ font-size:1.3rem; }
+
 /* คลังสื่อ: ค้นหา + ป้ายทักษะ */
 .media-search{ width:100%; text-align:left; margin-bottom:14px; }
 .lib-item{ display:contents; }
@@ -859,6 +892,9 @@ button.nl-hot.active{ background:var(--yellow); }
   .calc-row{ grid-template-columns:1fr 52px; }
   .calc-row > span:first-child{ grid-column:1 / -1; }
   .judge-btns > button{ flex:1; }
+  .swap-row{ grid-template-columns:1fr; text-align:center; }
+  .swap-arrow{ transform:rotate(90deg); }
+  .base-days{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .week-card{ padding:14px 12px; }
   .week-num{ min-width:64px; }
   .tool-actions > .btn-green{ width:100%; }
@@ -1587,7 +1623,7 @@ const SM_MODULES = [
       <li><b>ทำได้จริง:</b> ลดทีละขั้น ราว 10–20% จากค่าเดิม แล้วค่อยลดต่อจนถึง 2,000 มก./วัน</li>
       <li><b>มีระยะเวลา:</b> ตั้งไว้ 1–2 สัปดาห์ แล้วทบทวนใหม่</li>
       <li><b>รู้ว่าจะทำอย่างไร:</b> เลือกวิธีลดเค็มที่ทำได้ในชีวิตประจำวัน</li></ul></div>`,
-   acts:[{title:"เป้าหมายของฉันตอนนี้", hint:"👉 ยังไม่ได้ตั้งเป้าหมาย หรืออยากปรับเป้าหมาย กดปุ่มด้านล่างได้เลย", render:renderGoalStatus}]},
+   acts:[{title:"เป้าหมายของฉันตอนนี้", hint:"👉 ยังไม่ได้ตั้งเป้าหมาย หรืออยากปรับเป้าหมาย กดปุ่มด้านล่างได้เลย", render:renderGoalStatus, live:true}]},
   {icon:"📸", title:"จดทุกมื้อ", sub:"บันทึกอาหารผ่าน LINE OA Checkเค็ม",
    content:`<div class="ml-card"><h4>📷 ถ่ายรูปอาหารให้ระบบวิเคราะห์ได้แม่น</h4><ol>
       <li>ถ่าย<b>ก่อนกิน</b> ให้เห็นอาหารทั้งจาน</li>
@@ -1605,7 +1641,7 @@ const SM_MODULES = [
       <li>เทียบกับ<b>เส้นเป้าหมาย</b>ที่คุณตั้งไว้ในสัปดาห์ที่ 4</li>
       <li>✅ <b>ถึงเป้า</b> ทำต่อไป แล้วลองตั้งเป้าใหม่ให้ใกล้ 2,000 มก./วัน</li>
       <li>⚠️ <b>เกินเป้า</b> ไปที่ขั้นถัดไป ดูว่าอะไรเป็นอุปสรรค แล้วแก้ทีละเรื่อง</li></ul></div>`,
-   acts:[{title:"โซเดียมเฉลี่ยรายสัปดาห์ของฉัน", hint:"👉 กราฟอัปเดตจากข้อมูลที่ส่งให้ Checkเค็ม", render:renderWeeklySodium}]},
+   acts:[{title:"โซเดียมเฉลี่ยรายสัปดาห์ของฉัน", hint:"👉 กราฟอัปเดตจากข้อมูลที่ส่งให้ Checkเค็ม", render:renderWeeklySodium, live:true}]},
   {icon:"🔧", title:"ปรับพฤติกรรม", sub:"แก้ตามอุปสรรคที่พบ", infographics:true,
    content:`<div class="ml-card"><h4>🌿 ลดเค็มในชีวิตประจำวัน</h4><ul>
       <li>วางแผนมื้ออาหารล่วงหน้า เน้นผัก ผลไม้ ลดเครื่องปรุงรสเค็ม</li>
@@ -1636,7 +1672,97 @@ const CHOICES = [
     {t:"ข้าวกล่องผัดกะเพรา + ไส้กรอก", mg:1450}]},
   {place:"🥗 ร้านส้มตำ", opts:[
     {t:"ส้มตำปูปลาร้า", mg:1700},
-    {t:"ส้มตำไทย สั่ง \"ไม่ใส่ปลาร้า เค็มน้อย\"", mg:900}]}
+    {t:"ส้มตำไทย สั่ง \"ไม่ใส่ปลาร้า เค็มน้อย\"", mg:900}]},
+  {place:"🎉 งานเลี้ยง / งานบุญ", opts:[
+    {t:"แกงเขียวหวาน + ยำวุ้นเส้น + ไข่เค็ม", mg:2000},
+    {t:"ต้มจืดเต้าหู้ + ปลานึ่ง + ผลไม้", mg:900}]},
+  {place:"🛍️ ตลาดนัด / กับข้าวถุง", opts:[
+    {t:"ผัดผักรวม + ไข่ต้ม", mg:700},
+    {t:"หมูยอ + แหนมทอด", mg:1300}]}
+];
+
+/* ================= ทักษะการตัดสินใจ (สัปดาห์ที่ 4: พบหน้าครั้งที่ 3) =================
+   ⚠️ ปริมาณโซเดียมของเมนูเป็นค่าประมาณเพื่อการเรียนรู้ */
+// วันนัดพบหน้าครั้งสุดท้าย (สัปดาห์ที่ 8) เว้นว่าง = "ผู้วิจัยจะแจ้งวันนัดอีกครั้ง"
+const WEEK8_MEETING = "";
+
+const DS_INTRO = `<div class="ml-intro sm-intro">
+  <div class="sm-cycle"><span>📊 รู้ข้อมูลตัวเอง</span><span>⚖️ เปรียบเทียบ</span><span>🍱 เลือกและจัดเมนู</span><span>🎯 ตั้งเป้าหมาย</span></div>
+  <div><b>เลือกให้เป็น เน้นเป้าหมาย กินได้ในชีวิตจริง (สัปดาห์ที่ 4)</b> ดูข้อมูลการกินจริงของตัวเอง ฝึกเลือกและปรับเมนูในสถานการณ์จริง แล้วตั้งเป้าหมายลดโซเดียมของตัวเองสำหรับ 1–2 สัปดาห์ถัดไป</div>
+</div>`;
+
+// เมนูที่คนไทยกินบ่อย + เมนูทดแทนที่โซเดียมต่ำกว่า
+const DS_MENUS = [
+  {k:"noodle", t:"ก๋วยเตี๋ยวน้ำ (ซดน้ำหมด)", mg:1600, swap:"ก๋วยเตี๋ยวน้ำ เหลือน้ำซุปครึ่งชาม", swapMg:900},
+  {k:"kaprao", t:"ข้าวผัดกะเพรา + ไข่ดาว", mg:1300, swap:"ข้าวผัดกะเพรา สั่ง \"ปรุงน้อย\"", swapMg:800},
+  {k:"somtam", t:"ส้มตำปูปลาร้า", mg:1700, swap:"ส้มตำไทย เค็มน้อย", swapMg:900},
+  {k:"instant", t:"บะหมี่กึ่งสำเร็จรูป", mg:1500, swap:"ใส่เครื่องปรุงครึ่งซอง + ใส่ผัก", swapMg:800},
+  {k:"tomyum", t:"ต้มยำกุ้ง + ข้าว", mg:1400, swap:"ต้มยำ ซดน้ำแกงแค่ครึ่งถ้วย", swapMg:800},
+  {k:"curry", t:"แกงเขียวหวาน + ข้าว", mg:1100, swap:"แกงจืด + ปลานึ่ง + ข้าว", swapMg:700},
+  {k:"jok", t:"โจ๊กหมูใส่ไข่", mg:1000, swap:"ข้าวต้มปลา ไม่เติมน้ำปลา", swapMg:600},
+  {k:"chickenrice", t:"ข้าวมันไก่", mg:1000, swap:"ข้าวมันไก่ ไม่ราดน้ำจิ้ม", swapMg:650},
+  {k:"sticky", t:"ข้าวเหนียวหมูทอด", mg:900, swap:"ข้าวเหนียวไก่ย่าง ไม่จิ้มแจ่ว", swapMg:600},
+  {k:"snack", t:"ไส้กรอก / ลูกชิ้นปิ้ง 2 ไม้", mg:700, swap:"ไข่ต้ม หรือผลไม้สด", swapMg:70}
+];
+
+const DS_PROBLEMS = [
+  "ส่งรูปให้ Checkเค็ม ไม่สม่ำเสมอ", "อ่านฉลากยังไม่คล่อง", "แยกโฆษณาเกินจริงยังไม่ออก",
+  "หาข้อมูลจากแหล่งที่น่าเชื่อถือยาก", "ใช้เว็บแอปยังไม่คล่อง", "ไม่มีเวลาเรียนด้วยตนเอง"
+];
+
+const DS_ROLEPLAY = [
+  {icon:"🎉", t:"งานเลี้ยงวันเกิดเพื่อน", q:"บนโต๊ะมีหมูกระทะ ยำ และน้ำจิ้มหลายแบบ จะเลือกกินอย่างไรให้ยังสนุกและไม่เกินเป้า?"},
+  {icon:"🧑‍🍳", t:"ร้านอาหารตามสั่งตอนเที่ยง", q:"รีบกลับไปทำงาน จะสั่งเมนูอะไร และบอกร้านว่าอย่างไร?"},
+  {icon:"🏠", t:"มื้อเย็นกับครอบครัว", q:"แม่ทำแกงรสจัดเป็นประจำ จะเลือกกินและชวนครอบครัวปรับอย่างไร?"},
+  {icon:"🙏", t:"ทำบุญที่วัด", q:"มีอาหารหลายอย่างให้ตักเอง จะเลือกจานไหน?"}
+];
+
+const DS_MODULES = [
+  {icon:"🔄", title:"ทบทวนสัปดาห์ที่ 2–3", sub:"ดูความก้าวหน้า และแลกเปลี่ยนปัญหาที่พบ",
+   content:`<div class="ml-card"><h4>📚 สิ่งที่เรียนรู้ด้วยตนเองไปแล้ว</h4><ul>
+      <li>🔎 ค้นข้อมูลจากแหล่งที่น่าเชื่อถือ และ 🧐 แยกโฆษณาเกินจริง</li>
+      <li>🏷️ อ่านฉลาก คิดโซเดียมทั้งซอง</li>
+      <li>📸 ส่งรูปอาหารให้ Checkเค็ม วิเคราะห์โซเดียม</li></ul></div>`,
+   acts:[{title:"ความก้าวหน้าของฉัน", hint:"👉 ดูผลของตัวเอง แล้วติ๊กปัญหาที่พบ เพื่อแลกเปลี่ยนในกลุ่ม", render:renderProgressReview, live:true}]},
+  {icon:"📊", title:"ข้อมูลการกินของฉัน", sub:"ดูข้อมูลจริงจาก Checkเค็ม",
+   content:`<div class="ml-card"><h4>🔍 อ่านข้อมูลการกินของตัวเอง</h4><ul>
+      <li>ดู<b>โซเดียมรวมรายวัน</b>ที่ Checkเค็ม สรุปให้ในแชต LINE</li>
+      <li>หา<b>ค่าเฉลี่ยต่อวัน</b> ใช้เป็นค่าเริ่มต้น (Baseline) ของการตั้งเป้าหมาย</li>
+      <li>สังเกตว่า<b>มื้อไหน เมนูไหน</b>ทำให้โซเดียมพุ่ง</li></ul></div>`,
+   acts:[
+     {title:"โซเดียมเฉลี่ยต่อวันของฉัน", hint:"👉 กรอกโซเดียมรวมรายวันที่ Checkเค็ม แจ้งในแชต (ได้สูงสุด 7 วัน) ระบบจะหาค่าเฉลี่ยให้", render:renderBaseline},
+     {title:"เมนูที่ฉันกินบ่อย", hint:"👉 ติ๊กเมนูที่กินบ่อยในสัปดาห์ที่ผ่านมา", render:renderMyMenus}
+   ]},
+  {icon:"🍱", title:"จัดเมนู ลดโซเดียม", sub:"วิเคราะห์และปรับเมนูจริงของตัวเอง", infographics:true,
+   content:`<div class="ml-card"><h4>🔧 หลักปรับเมนูให้เค็มน้อยลง</h4><ul>
+      <li>เลือก<b>ต้ม นึ่ง ย่าง</b> แทนทอด ผัด ยำ</li>
+      <li><b>แยกน้ำจิ้ม</b> และไม่ซดน้ำซุปจนหมด</li>
+      <li>เลี่ยงอาหาร<b>แปรรูปและหมักดอง</b> เช่น ไส้กรอก แหนม ปลาร้า</li>
+      <li>บอกร้านว่า <b>"ปรุงน้อย ไม่ใส่ผงชูรส"</b></li>
+      <li>เพิ่มผัก ผลไม้สด ในทุกมื้อ</li></ul></div>`,
+   acts:[
+     {title:"ปรับเมนูของฉัน", hint:"👉 เมนูที่ติ๊กไว้ในขั้นก่อน ลองเปลี่ยนเป็นเมนูทดแทน แล้วดูว่าลดโซเดียมได้เท่าไร", render:renderMenuSwaps, live:true},
+     {title:"จัดเมนู 1 วัน ลดโซเดียม", hint:"👉 เลือกเมนูแต่ละมื้อ ระบบรวมโซเดียมทั้งวัน และแนะนำเมนูทดแทน", render:renderMenuPlanner}
+   ]},
+  {icon:"🎭", title:"สถานการณ์จำลอง", sub:"ฝึกตัดสินใจเลือกอาหารในชีวิตจริง",
+   content:`<div class="ml-card"><h4>🗣️ เล่นบทบาทสมมติในกลุ่ม</h4><p class="hint-p">จับคู่หรือแบ่งกลุ่ม เลือก 1 สถานการณ์ แล้วแสดงว่าจะเลือกกินอะไร และบอกเหตุผล</p>
+      <div class="rp-list">${DS_ROLEPLAY.map(r=>`<div class="rp-item"><span>${r.icon}</span><div><b>${r.t}</b><br>${r.q}</div></div>`).join('')}</div></div>`,
+   acts:[{title:"เลือกให้ใช่", hint:"👉 ในแต่ละสถานการณ์ เลือกทางที่คิดว่าโซเดียมน้อยกว่า", render:renderChoices}]},
+  {icon:"🎯", title:"ตั้งเป้าหมายส่วนบุคคล", sub:"ใช้ค่าเฉลี่ยของตัวเองเป็นฐาน",
+   content:`<div class="ml-card"><h4>📐 ตั้งเป้าหมายจากค่าเริ่มต้นของตัวเอง</h4><ul>
+      <li>เริ่มจาก<b>ค่าเฉลี่ยต่อวัน</b>ในขั้น "ข้อมูลการกินของฉัน"</li>
+      <li>ลดทีละขั้น ราว <b>10–20%</b> ใน 1–2 สัปดาห์ แล้วค่อยลดต่อจนถึง 2,000 มก./วัน</li>
+      <li>เลือก<b>วิธีที่ทำได้จริง</b> 1–3 วิธี</li></ul></div>`,
+   acts:[
+     {title:"เป้าหมายของฉัน", hint:"👉 ค่าเฉลี่ยจากขั้นก่อนกรอกไว้ให้แล้ว กด \"แนะนำเป้าหมาย\" หรือกรอกเอง", render:renderGoal},
+     {title:"การ์ดเป้าหมาย (นำเสนอในกลุ่ม)", hint:"👉 กดแสดงเต็มจอเพื่อนำเสนอ หรือแคปหน้าจอเก็บไว้", render:renderGoalCard, live:true}
+   ]},
+  {icon:"🗓️", title:"ก้าวต่อไป", sub:"สัปดาห์ที่ 5–7 และนัดพบครั้งสุดท้าย",
+   content:`<div class="ml-card"><h4>📅 สิ่งที่ต้องทำต่อ</h4><ul>
+      <li><b>สัปดาห์ที่ 5–7:</b> ส่งรูปอาหารทุกมื้อให้ Checkเค็ม และดูโซเดียมรายสัปดาห์เทียบเป้าหมายในทักษะการจัดการตนเอง (สัปดาห์ละประมาณ 1 ชั่วโมง)</li>
+      <li><b>สัปดาห์ที่ 8:</b> พบหน้าครั้งสุดท้าย ทบทวน สะท้อนผล และทำแบบทดสอบหลังเรียน
+        ${WEEK8_MEETING ? `<br>📍 นัดหมาย: <b>${WEEK8_MEETING}</b>` : '<br>📍 ผู้วิจัยจะแจ้งวันนัดอีกครั้ง'}</li></ul></div>`,
+   acts:[{title:"ไปต่อ", hint:"👉 เริ่มสัปดาห์ที่ 5 ได้เลย", render:renderNextSteps}]}
 ];
 
 /* ================= แผน 8 สัปดาห์: ข้อมูลเครื่องมือ =================
@@ -2071,7 +2197,8 @@ function buildTabs(){
 // ทักษะที่แบ่งเป็นเรื่องย่อย: แต่ละเรื่อง = 1 ขั้น มีสาระ + กิจกรรมในขั้นเดียวกัน
 const SKILL_MODULES = {
   3: {intro: ML_INTRO, modules: ML_MODULES},
-  4: {intro: SM_INTRO, modules: SM_MODULES}
+  4: {intro: SM_INTRO, modules: SM_MODULES},
+  5: {intro: DS_INTRO, modules: DS_MODULES}
 };
 
 function buildModulePane(pane, t, idx, media, spec){
@@ -2104,11 +2231,19 @@ function renderModuleActs(idx, spec){
   spec.modules.forEach((m,mi)=>m.acts.forEach((a,ai)=>a.render(document.getElementById(`ml-${idx}-${mi}-${ai}`))));
 }
 
+// กิจกรรมที่แสดงข้อมูลส่วนตัว (live: เป้าหมาย กราฟ เมนู) วาดใหม่เมื่อเปิดแท็บ หรือเมื่อข้อมูลเปลี่ยน
+function refreshLiveActs(onlyIdx){
+  Object.entries(SKILL_MODULES).forEach(([idx,spec])=>{
+    if(onlyIdx !== undefined && +idx !== onlyIdx) return;
+    spec.modules.forEach((m,mi)=>m.acts.forEach((a,ai)=>{
+      const el = document.getElementById(`ml-${idx}-${mi}-${ai}`);
+      if(a.live && el) a.render(el);
+    }));
+  });
+}
+
 function showTab(idx){
-  // กิจกรรมที่แสดงข้อมูลส่วนตัว (เป้าหมาย/กราฟ) วาดใหม่ทุกครั้งที่เปิดแท็บ
-  if(SKILL_MODULES[idx]) SKILL_MODULES[idx].modules.forEach((m,mi)=>m.acts.forEach((a,ai)=>{
-    if(a.render === renderGoalStatus || a.render === renderWeeklySodium) a.render(document.getElementById(`ml-${idx}-${mi}-${ai}`));
-  }));
+  if(SKILL_MODULES[idx]) refreshLiveActs(idx);
   TABS.forEach((_,i)=>{
     document.getElementById('tabbtn-'+i).classList.toggle('active', i===idx);
     document.getElementById('tabpane-'+i).classList.toggle('active', i===idx);
@@ -2202,7 +2337,7 @@ const ACTIVITIES = [
   {title:"บทสนทนาเลือกตอบ", hint:"👉 เลือกประโยคที่เหมาะสมที่สุดในแต่ละสถานการณ์", render:renderDialogues},
   null, // ทักษะการรู้เท่าทันสื่อใช้ ML_MODULES แทน
   null, // ทักษะการจัดการตนเองใช้ SM_MODULES แทน
-  {title:"เลือกให้ใช่", hint:"👉 ในแต่ละร้าน เลือกทางที่คิดว่าโซเดียมน้อยกว่า", render:renderChoices}
+  null  // ทักษะการตัดสินใจใช้ DS_MODULES แทน
 ];
 
 function renderSodiumCards(el){
@@ -2703,6 +2838,133 @@ function renderBarriers(el){
   };
 }
 
+/* ---------- ทักษะการตัดสินใจ: กิจกรรม ---------- */
+function renderProgressReview(el){
+  const pre = localStorage.getItem('hbp_preScore'), quiz = loadJSON('hbp_quiz2'), risk = loadJSON('hbp_risk');
+  const meals = Object.values(loadJSON('hbp_meallog') || {}).filter(n=>n > 0).length;
+  const saved = loadJSON('hbp_problems23') || [];
+  const card = (label, value)=>`<div class="summary-card"><small>${label}</small><b>${value}</b></div>`;
+  el.innerHTML = `<div class="summary-grid">
+      ${card('แบบทดสอบก่อนเรียน', pre !== null ? `${pre}/10` : '-')}
+      ${card('แบบทดสอบท้ายบท สัปดาห์ 2', quiz ? `${quiz.score}/${quiz.total}` : '-')}
+      ${card('ความเสี่ยงล่าสุด', risk ? `${risk.latest.score}/10 ข้อ` : '-')}
+      ${card('วันที่จดอาหาร', `${meals} วัน`)}
+    </div>
+    <div class="form-row"><label>ปัญหาที่พบระหว่างเรียนรู้ด้วยตนเอง (ไว้แลกเปลี่ยนในกลุ่ม)</label>
+    <div class="check-list">${DS_PROBLEMS.map((p,i)=>`<label class="check-item${saved.includes(p) ? ' checked' : ''}"><input type="checkbox" data-i="${i}" ${saved.includes(p) ? 'checked' : ''}><span class="ci-text">${p}</span></label>`).join('')}</div></div>`;
+  el.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.onchange = ()=>{
+      cb.closest('.check-item').classList.toggle('checked', cb.checked);
+      saveJSON('hbp_problems23', [...el.querySelectorAll('input:checked')].map(x=>DS_PROBLEMS[x.dataset.i]));
+    };
+  });
+}
+
+// ค่าเฉลี่ยโซเดียมต่อวัน: ดึงจาก Checkเค็ม เมื่อเชื่อมต่อแล้ว ระหว่างนี้กรอกเองได้สูงสุด 7 วัน
+function renderBaseline(el){
+  const saved = loadJSON('hbp_baseline') || {days:[]};
+  el.innerHTML = `<div class="base-days">${[...Array(7)].map((_,i)=>
+      `<label class="base-day"><small>วันที่ ${i+1}</small><input type="number" class="act-input" inputmode="numeric" min="0" data-i="${i}" value="${saved.days[i] ?? ''}" placeholder="มก."></label>`).join('')}</div>
+    <div class="tool-actions"><button type="button" class="btn-green" data-save="1">📊 หาค่าเฉลี่ย</button></div>
+    <div class="tool-total${saved.avg ? '' : ' hidden'}">
+      <div>โซเดียมเฉลี่ยต่อวันของฉัน: <span class="tt-num">${saved.avg ? fmt(saved.avg) : 0}</span> มก. <span class="d-mg">(จาก <span class="bd">${saved.days.filter(v=>v !== null && v !== '').length}</span> วัน)</span></div>
+      <span class="meter"><span class="meter-fill"></span></span>
+      <div class="dt-msg"></div>
+    </div>
+    ${CHECKKHEM_API ? '' : '<p class="act-note">* เมื่อเชื่อมต่อ Checkเค็ม แล้ว ระบบจะดึงข้อมูลให้อัตโนมัติ</p>'}`;
+  const show = (avg)=>{
+    const box = el.querySelector('.tool-total'), pct = avg/20, fill = box.querySelector('.meter-fill');
+    box.classList.remove('hidden');
+    box.querySelector('.tt-num').textContent = fmt(avg);
+    fill.style.width = Math.min(100,pct) + '%'; fill.className = 'meter-fill ' + meterLevel(pct,70,100);
+    box.querySelector('.dt-msg').textContent = avg <= 2000
+      ? '🟢 ไม่เกิน 2,000 มก./วัน รักษาระดับนี้ไว้'
+      : `🔴 เกินที่แนะนำ ${fmt(avg-2000)} มก./วัน ใช้ค่านี้เป็นฐานตั้งเป้าหมายในขั้นที่ 6`;
+  };
+  if(saved.avg) show(saved.avg);
+  el.querySelector('[data-save]').onclick = ()=>{
+    const days = [...el.querySelectorAll('input')].map(i=>i.value === '' ? null : Math.max(0, Number(i.value)));
+    const vals = days.filter(v=>v !== null && v > 0);
+    if(!vals.length){ el.querySelector('.tool-total').classList.add('hidden'); return; }
+    const avg = Math.round(vals.reduce((a,b)=>a+b,0) / vals.length);
+    saveJSON('hbp_baseline', {days, avg});
+    el.querySelector('.bd').textContent = vals.length;
+    show(avg);
+    sendToBackend({type:'baseline', name:studentName(), avg, days:vals.length});
+    document.querySelectorAll('#goalBase').forEach(i=>{ if(!i.value) i.value = avg; });
+    refreshLiveActs(5);
+  };
+}
+
+function renderMyMenus(el){
+  const saved = loadJSON('hbp_mymenus') || [];
+  el.innerHTML = `<div class="check-list menu-picks">${DS_MENUS.map((m,i)=>`<label class="check-item${saved.includes(m.k) ? ' checked' : ''}">
+      <input type="checkbox" data-i="${i}" ${saved.includes(m.k) ? 'checked' : ''}><span class="ci-text">${m.t}<br><span class="d-mg">≈ ${fmt(m.mg)} มก.</span></span></label>`).join('')}</div>
+    <div class="tool-actions"><button type="button" class="btn-green" data-save="1">💾 บันทึกเมนูของฉัน</button></div>
+    <div class="act-feedback"></div>
+    <p class="act-note">* ตัวเลขเป็นค่าประมาณ ขึ้นกับสูตรและปริมาณเครื่องปรุงของแต่ละร้าน</p>`;
+  el.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.onchange = ()=>cb.closest('.check-item').classList.toggle('checked', cb.checked);
+  });
+  el.querySelector('[data-save]').onclick = ()=>{
+    const picked = [...el.querySelectorAll('input:checked')].map(cb=>DS_MENUS[cb.dataset.i]);
+    saveJSON('hbp_mymenus', picked.map(m=>m.k));
+    sendToBackend({type:'mymenus', name:studentName(), menus:picked.map(m=>m.t).join(', ')});
+    setFeedback(el.querySelector('.act-feedback'), picked.length ? 'ok' : 'info',
+      picked.length ? `✅ บันทึก ${picked.length} เมนูแล้ว ไปปรับเมนูในขั้นถัดไปได้เลย` : 'ยังไม่ได้เลือกเมนู');
+    refreshLiveActs(5);
+  };
+}
+
+function renderMenuSwaps(el){
+  const mine = loadJSON('hbp_mymenus') || [];
+  const menus = DS_MENUS.filter(m=>mine.includes(m.k));
+  if(!menus.length){ el.innerHTML = '<div class="act-feedback info">ติ๊กเมนูที่กินบ่อยในขั้น "ข้อมูลการกินของฉัน" ก่อน แล้วกลับมาที่นี่</div>'; return; }
+  el.innerHTML = `<div class="swap-list">${menus.map((m,i)=>`<div class="swap-row" data-i="${i}">
+      <div class="swap-from"><small>เดิม</small><b>${m.t}</b><span>≈ ${fmt(m.mg)} มก.</span></div>
+      <div class="swap-arrow">➡</div>
+      <div class="swap-to"><small>ทางเลือกใหม่</small><b>${m.swap}</b><span>≈ ${fmt(m.swapMg)} มก.</span></div>
+      <button type="button" class="btn-green mini-action" data-i="${i}">เลือกแบบใหม่</button>
+    </div>`).join('')}</div>
+    <div class="tool-total"><div>ลดได้รวม: <span class="tt-num">0</span> มก. <span class="d-mg">(ถ้ากินเมนูที่เลือกแบบใหม่อย่างละครั้ง)</span></div></div>`;
+  let saved = 0;
+  el.querySelectorAll('.swap-row button').forEach(b=>{
+    b.onclick = ()=>{
+      const row = b.closest('.swap-row'), m = menus[+b.dataset.i];
+      if(row.classList.toggle('chosen')){ saved += m.mg - m.swapMg; b.textContent = '✅ เลือกแล้ว'; }
+      else { saved -= m.mg - m.swapMg; b.textContent = 'เลือกแบบใหม่'; }
+      el.querySelector('.tt-num').textContent = fmt(saved);
+    };
+  });
+}
+
+function renderGoalCard(el){
+  const g = loadJSON('hbp_goal');
+  if(!g){ el.innerHTML = '<div class="act-feedback info">ตั้งเป้าหมายด้านบนก่อน แล้วการ์ดจะขึ้นที่นี่</div>'; return; }
+  const cut = Math.round((1 - g.target/g.baseline) * 100);
+  el.innerHTML = `<div class="goal-card" id="goalCard">
+      <div class="gc-top">🎯 เป้าหมายลดเค็มของฉัน</div>
+      <div class="gc-name">${(studentName() || '').replace(/</g,'&lt;')}</div>
+      <div class="gc-nums"><span>${fmt(g.baseline)}</span><b>➡</b><span class="gc-target">${fmt(g.target)}</span></div>
+      <div class="gc-unit">มก./วัน · ลดลง ${cut}% ภายใน ${g.weeks} สัปดาห์</div>
+      ${g.strategies.length ? `<ul class="gc-list">${g.strategies.map(s=>`<li>${s}</li>`).join('')}</ul>` : ''}
+      <button type="button" class="btn-gray mini-action gc-btn">⛶ แสดงเต็มจอ</button>
+    </div>`;
+  const card = el.querySelector('#goalCard'), btn = el.querySelector('.gc-btn');
+  btn.onclick = ()=>{
+    const on = card.classList.toggle('present');
+    btn.textContent = on ? '✕ ปิดเต็มจอ' : '⛶ แสดงเต็มจอ';
+  };
+}
+
+function renderNextSteps(el){
+  el.innerHTML = `<div class="tool-actions" style="margin-top:0">
+      <button type="button" class="btn-green">📝 ไปทักษะการจัดการตนเอง</button>
+      <a class="btn-line" href="${CHECK_KHEM_URL}" target="_blank" rel="noopener">💬 เปิด Checkเค็ม</a>
+    </div>`;
+  el.querySelector('button').onclick = ()=>openSkill(4);
+}
+
 const CHECK_KHEM_URL = "https://lin.ee/oliySd9";
 
 function renderCheckKhem(el){
@@ -2789,7 +3051,7 @@ const PLAN_WEEKS = [
   {week:"4", title:"เลือกให้เป็น เน้นเป้าหมาย กินได้ในชีวิตจริง", skill:"การตัดสินใจ", mode:"พบหน้าครั้งที่ 3", items:[
     {icon:"✅", label:"ทักษะการตัดสินใจ", go:()=>openSkill(5)},
     {icon:"🍱", label:"จัดเมนู 1 วัน ลดโซเดียม", go:()=>openTool('menu')},
-    {icon:"🎭", label:"สถานการณ์จำลอง (งานเลี้ยง ร้านตามสั่ง)", go:()=>openSkill(2)},
+    {icon:"🎭", label:"สถานการณ์จำลอง (งานเลี้ยง ร้านตามสั่ง)", go:()=>openSkill(5)},
     {icon:"🎯", label:"ตั้งเป้าหมายของฉัน", go:()=>openTool('goal'), done:()=>!!loadJSON('hbp_goal')}
   ]},
   {week:"5–7", title:"จดทุกมื้อ รู้ทุกคำ ปรับพฤติกรรมตนเอง", skill:"การจัดการตนเอง", mode:"ติดตามด้วยตนเอง สัปดาห์ละประมาณ 1 ชั่วโมง", items:[
@@ -3037,7 +3299,7 @@ function renderGoal(el){
   el.innerHTML = `${g ? goalSummaryHtml(g) : ''}
     <div class="form-row">
       <label for="goalBase">1. โซเดียมเฉลี่ยของฉันตอนนี้ (มก./วัน)</label>
-      <input type="number" id="goalBase" class="act-input" inputmode="numeric" placeholder="เช่น 3200" value="${g ? g.baseline : ''}">
+      <input type="number" id="goalBase" class="act-input" inputmode="numeric" placeholder="เช่น 3200" value="${g ? g.baseline : ((loadJSON('hbp_baseline') || {}).avg || '')}">
       <span class="ci-auto">ดูค่าเฉลี่ยได้จาก Checkเค็ม ใน LINE OA หรือสอบถามผู้วิจัย</span>
     </div>
     <div class="form-row">
@@ -3089,6 +3351,7 @@ function renderGoal(el){
     const old = el.querySelector('.goal-summary');
     if(old) old.remove();
     el.insertAdjacentHTML('afterbegin', goalSummaryHtml(goal));
+    refreshLiveActs();
   };
 }
 
