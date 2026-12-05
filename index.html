@@ -762,6 +762,34 @@ button.nl-hot.active{ background:var(--yellow); }
 .calc-row .meter{ height:16px; }
 .calc-row b{ text-align:right; }
 
+/* ---------- ทักษะการจัดการตนเอง ---------- */
+.sm-intro{ flex-direction:column; align-items:stretch; }
+.sm-cycle{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.sm-cycle span{ background:#fff; border-radius:999px; padding:4px 12px; font-weight:700; box-shadow:var(--shadow-sm); }
+.sm-cycle span + span::before{ content:"→ "; color:var(--ink-soft); }
+.checkin{ background:var(--card-solid); border-radius:var(--radius-sm); padding:14px 16px; box-shadow:var(--shadow-sm); }
+.checkin-q{ font-weight:700; margin-bottom:8px; }
+.checkin-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.week-dots{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center; margin-bottom:8px; }
+.wd small{ display:block; font-size:0.95rem; color:var(--ink-soft); }
+.wd-dot{ display:grid; place-items:center; width:34px; height:34px; margin:0 auto 2px; border-radius:50%; font-weight:700; background:#E6EFF7; color:var(--ink); }
+.wd-dot.lv1{ background:#FFE9A8; } .wd-dot.lv2{ background:#C9EFB0; } .wd-dot.lv3{ background:var(--green); color:#fff; }
+.week-chart{ display:block; width:100%; max-width:520px; height:auto; margin:0 auto; background:#fff; border-radius:var(--radius-sm); box-shadow:var(--shadow-sm); font-family:var(--font); }
+.wc-axis{ stroke:#C9D3DD; stroke-width:1; }
+.wc-ok{ fill:var(--green); } .wc-over{ fill:var(--red-line); }
+.wc-goal{ stroke:var(--ink); stroke-width:2; stroke-dasharray:6 4; }
+.wc-legend{ display:flex; align-items:center; gap:8px; justify-content:center; font-weight:600; margin-bottom:6px; }
+.wc-dash{ width:28px; border-top:2px dashed var(--ink); }
+.wc-val{ font-size:14px; font-weight:700; text-anchor:middle; fill:var(--ink); paint-order:stroke; stroke:#fff; stroke-width:4px; }
+.wc-lbl{ font-size:13px; text-anchor:middle; fill:var(--ink-soft); }
+.wc-st{ font-size:13px; font-weight:700; text-anchor:middle; fill:var(--ink); }
+.wc-none{ font-size:13px; text-anchor:middle; fill:var(--ink-soft); }
+.week-table{ width:100%; max-width:520px; margin:10px auto 0; border-collapse:collapse; font-size:0.95rem; }
+.week-table th, .week-table td{ padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; }
+.week-table th{ color:var(--ink-soft); font-weight:600; }
+.tip-card{ background:var(--card-solid); border-left:6px solid var(--green); border-radius:14px; padding:10px 14px; margin-top:10px; box-shadow:var(--shadow-sm); }
+.tip-card p{ margin:4px 0 8px; }
+
 /* คลังสื่อ: ค้นหา + ป้ายทักษะ */
 .media-search{ width:100%; text-align:left; margin-bottom:14px; }
 .lib-item{ display:contents; }
@@ -1533,6 +1561,72 @@ const ML_INGREDIENTS = {
   ]
 };
 
+/* ================= ทักษะการจัดการตนเอง (สัปดาห์ที่ 5–7) =================
+   วงจร: ตั้งเป้า → จดทุกมื้อ (Checkเค็ม) → ดูผลรายสัปดาห์ → ปรับพฤติกรรม */
+
+// การเชื่อมต่อข้อมูลโซเดียมรายวันจาก Checkเค็ม (LINE chatbot)
+// CHECKKHEM_API เว้นว่าง = ยังไม่เชื่อมต่อ ขั้น "รู้ทุกคำ" จะแจ้งให้ดูผลในแชต LINE ไปก่อน
+const CHECKKHEM_API = "";
+// เงื่อนไขการคำนวณค่าเฉลี่ยรายสัปดาห์ (ผู้วิจัยแก้ได้)
+const SODIUM_RULES = {
+  programStart: "",   // วันเริ่มสัปดาห์ที่ 1 ของโปรแกรม เช่น "2027-01-05" (เว้นว่าง = นับย้อน 3 สัปดาห์ล่าสุด)
+  weeks: [5, 6, 7],   // สัปดาห์ที่แสดงในกราฟ (ใช้เมื่อกำหนด programStart)
+  skipWeeks: [],      // สัปดาห์ที่ไม่นับ เช่น [5] = ไม่นับสัปดาห์แรกที่เพิ่งเริ่มปรับตัว
+  minDays: 1          // ต้องมีบันทึกอย่างน้อยกี่วัน สัปดาห์นั้นจึงนับ
+};
+
+const SM_INTRO = `<div class="ml-intro sm-intro">
+  <div class="sm-cycle"><span>🎯 ตั้งเป้า</span><span>📸 จดทุกมื้อ</span><span>📊 ดูผล</span><span>🔧 ปรับแก้</span></div>
+  <div><b>จดทุกมื้อ รู้ทุกคำ ปรับพฤติกรรมตนเอง (สัปดาห์ที่ 5–7)</b> ส่งรูปอาหารทุกมื้อให้ Checkเค็ม ดูโซเดียมเฉลี่ยรายสัปดาห์เทียบกับเป้าหมายที่ตั้งไว้ในสัปดาห์ที่ 4 แล้วปรับแก้จุดที่ยังทำได้ยาก</div>
+</div>`;
+
+const SM_MODULES = [
+  {icon:"🎯", title:"เป้าหมายของฉัน", sub:"ทบทวนเป้าหมายจากสัปดาห์ที่ 4",
+   content:`<div class="ml-card"><h4>✍️ เป้าหมายที่ดีเป็นแบบไหน</h4><ul>
+      <li><b>เจาะจง:</b> เป็นตัวเลข เช่น โซเดียมไม่เกิน 2,500 มก./วัน</li>
+      <li><b>ทำได้จริง:</b> ลดทีละขั้น ราว 10–20% จากค่าเดิม แล้วค่อยลดต่อจนถึง 2,000 มก./วัน</li>
+      <li><b>มีระยะเวลา:</b> ตั้งไว้ 1–2 สัปดาห์ แล้วทบทวนใหม่</li>
+      <li><b>รู้ว่าจะทำอย่างไร:</b> เลือกวิธีลดเค็มที่ทำได้ในชีวิตประจำวัน</li></ul></div>`,
+   acts:[{title:"เป้าหมายของฉันตอนนี้", hint:"👉 ยังไม่ได้ตั้งเป้าหมาย หรืออยากปรับเป้าหมาย กดปุ่มด้านล่างได้เลย", render:renderGoalStatus}]},
+  {icon:"📸", title:"จดทุกมื้อ", sub:"บันทึกอาหารผ่าน LINE OA Checkเค็ม",
+   content:`<div class="ml-card"><h4>📷 ถ่ายรูปอาหารให้ระบบวิเคราะห์ได้แม่น</h4><ol>
+      <li>ถ่าย<b>ก่อนกิน</b> ให้เห็นอาหารทั้งจาน</li>
+      <li>ถ่ายให้เห็น<b>น้ำซุป น้ำจิ้ม และเครื่องปรุงที่เติม</b>ด้วย</li>
+      <li>ส่ง<b>ทุกมื้อ</b> รวมของว่างและเครื่องดื่ม</li>
+      <li>ถ่ายในที่สว่าง ไม่เบลอ</li>
+      <li>ทุกวัน Checkเค็ม จะสรุป<b>โซเดียมรวมทั้งวัน</b>ให้ในแชต</li></ol></div>`,
+   acts:[
+     {title:"ส่งรูปอาหารให้ Checkเค็ม", hint:"👉 กดเปิด LINE แล้วส่งรูปอาหารทุกมื้อ", render:renderCheckKhem},
+     {title:"เช็กอินวันนี้", hint:"👉 วันนี้ส่งรูปให้ Checkเค็ม ไปแล้วกี่มื้อ? ติ๊กทุกวันเพื่อสร้างนิสัยจดทุกมื้อ", render:renderMealCheckin}
+   ]},
+  {icon:"📊", title:"รู้ทุกคำ", sub:"ติดตามโซเดียมเฉลี่ยรายสัปดาห์",
+   content:`<div class="ml-card"><h4>📈 อ่านผลอย่างไร</h4><ul>
+      <li>Checkเค็ม สรุปโซเดียมรวมรายวัน เว็บแอปนำมาหา<b>ค่าเฉลี่ยรายสัปดาห์</b></li>
+      <li>เทียบกับ<b>เส้นเป้าหมาย</b>ที่คุณตั้งไว้ในสัปดาห์ที่ 4</li>
+      <li>✅ <b>ถึงเป้า</b> ทำต่อไป แล้วลองตั้งเป้าใหม่ให้ใกล้ 2,000 มก./วัน</li>
+      <li>⚠️ <b>เกินเป้า</b> ไปที่ขั้นถัดไป ดูว่าอะไรเป็นอุปสรรค แล้วแก้ทีละเรื่อง</li></ul></div>`,
+   acts:[{title:"โซเดียมเฉลี่ยรายสัปดาห์ของฉัน", hint:"👉 กราฟอัปเดตจากข้อมูลที่ส่งให้ Checkเค็ม", render:renderWeeklySodium}]},
+  {icon:"🔧", title:"ปรับพฤติกรรม", sub:"แก้ตามอุปสรรคที่พบ", infographics:true,
+   content:`<div class="ml-card"><h4>🌿 ลดเค็มในชีวิตประจำวัน</h4><ul>
+      <li>วางแผนมื้ออาหารล่วงหน้า เน้นผัก ผลไม้ ลดเครื่องปรุงรสเค็ม</li>
+      <li>ใช้สมุนไพร มะนาว พริก กระเทียม แทนน้ำปลาและผงปรุงรส</li>
+      <li>ชิมก่อนปรุงทุกครั้ง และไม่ซดน้ำซุปจนหมด</li>
+      <li>ออกกำลังกายอย่างน้อย 30 นาที/วัน และพักผ่อนให้เพียงพอ</li>
+      <li>จัดการความเครียดด้วยการพักผ่อน ทำสมาธิ หรือกิจกรรมที่ผ่อนคลาย</li></ul></div>`,
+   acts:[{title:"อะไรทำให้ยังเกินเป้า?", hint:"👉 ติ๊กสิ่งที่เป็นอุปสรรค ระบบจะแนะนำวิธีแก้และเนื้อหาที่ควรทบทวน", render:renderBarriers}]}
+];
+
+// อุปสรรค → คำแนะนำ + เนื้อหาที่ควรทบทวน
+const SM_BARRIERS = [
+  {k:"eatout", t:"กินนอกบ้าน หรือซื้ออาหารสำเร็จบ่อย", tip:"บอกร้านว่า \"ปรุงน้อย ไม่ใส่ผงชูรส\" และไม่ซดน้ำซุปจนหมด", label:"ทักษะการสื่อสาร: สั่งอาหารลดเค็ม", go:()=>openSkill(2)},
+  {k:"family", t:"คนในบ้านทำอาหารรสจัด", tip:"ชวนครอบครัวชิมก่อนปรุง และใช้สมุนไพรแทนเครื่องปรุง", label:"ทักษะการสื่อสาร: ชวนครอบครัวลดเค็ม", go:()=>openSkill(2)},
+  {k:"taste", t:"ติดรสเค็ม ชอบรสจัด", tip:"ลดเครื่องปรุงทีละน้อย ลิ้นจะค่อย ๆ ชินกับรสที่อ่อนลง", label:"จัดเมนู 1 วัน ลดโซเดียม", go:()=>openTool('menu')},
+  {k:"label", t:"อ่านฉลากไม่เป็น เลือกซื้อไม่ถูก", tip:"ดูโซเดียมต่อหน่วยบริโภค แล้วคูณด้วยจำนวนหน่วยที่กิน", label:"ทักษะการเข้าถึงข้อมูล: นักสืบฉลาก", go:()=>openSkill(1)},
+  {k:"party", t:"งานเลี้ยง หรือกินกับเพื่อนบ่อย", tip:"ตักน้ำจิ้มแยกไว้นิดเดียว เลือกเมนูนึ่ง ต้ม ย่าง แทนของทอดและยำ", label:"ทักษะการตัดสินใจ: เลือกให้ใช่", go:()=>openSkill(5)},
+  {k:"time", t:"ไม่มีเวลาทำอาหารเอง", tip:"เลือกข้าวกล่องผัดผัก ไข่ต้ม ผลไม้ แทนบะหมี่และอาหารแปรรูป", label:"จัดเมนู 1 วัน ลดโซเดียม", go:()=>openTool('menu')},
+  {k:"forget", t:"ลืมถ่ายรูปส่ง Checkเค็ม", tip:"ตั้งเตือนในมือถือก่อนมื้ออาหาร หรือวางมือถือไว้ข้างจานก่อนกิน", label:"เปิด Checkเค็ม", go:()=>openLink(CHECK_KHEM_URL)}
+];
+
 const CHOICES = [
   {place:"🍜 ร้านก๋วยเตี๋ยว", opts:[
     {t:"ซดน้ำซุปจนหมดชาม", mg:1600},
@@ -1975,12 +2069,16 @@ function buildTabs(){
 }
 
 // ทักษะที่แบ่งเป็นเรื่องย่อย: แต่ละเรื่อง = 1 ขั้น มีสาระ + กิจกรรมในขั้นเดียวกัน
-const SKILL_MODULES = {3: {intro: ML_INTRO, modules: ML_MODULES}};
+const SKILL_MODULES = {
+  3: {intro: ML_INTRO, modules: ML_MODULES},
+  4: {intro: SM_INTRO, modules: SM_MODULES}
+};
 
 function buildModulePane(pane, t, idx, media, spec){
   const steps = spec.modules.map((m,mi)=>`<div class="step">
       <div class="step-head"><span class="step-num">${mi+2}</span>${m.icon} ${m.title}: ${m.sub}</div>
       ${m.content}
+      ${m.infographics ? `<div class="info-grid">${(media.infographics || []).map(info=>renderInfographicSlot(info)).join('')}</div>` : ''}
       ${m.acts.map((a,ai)=>`<div class="step-subhead">🎮 ${a.title}</div>
         <p class="step-hint">${a.hint}</p>
         <div class="ml-act" id="ml-${idx}-${mi}-${ai}"></div>`).join('')}
@@ -2007,6 +2105,10 @@ function renderModuleActs(idx, spec){
 }
 
 function showTab(idx){
+  // กิจกรรมที่แสดงข้อมูลส่วนตัว (เป้าหมาย/กราฟ) วาดใหม่ทุกครั้งที่เปิดแท็บ
+  if(SKILL_MODULES[idx]) SKILL_MODULES[idx].modules.forEach((m,mi)=>m.acts.forEach((a,ai)=>{
+    if(a.render === renderGoalStatus || a.render === renderWeeklySodium) a.render(document.getElementById(`ml-${idx}-${mi}-${ai}`));
+  }));
   TABS.forEach((_,i)=>{
     document.getElementById('tabbtn-'+i).classList.toggle('active', i===idx);
     document.getElementById('tabpane-'+i).classList.toggle('active', i===idx);
@@ -2099,7 +2201,7 @@ const ACTIVITIES = [
   {title:"นักสืบฉลาก", hint:"👉 อ่านฉลากแล้วคำนวณ: โซเดียมต่อหนึ่งหน่วยบริโภค × จำนวนหน่วยบริโภคต่อซอง จากนั้นเปรียบเทียบ 3 ยี่ห้อ", render:renderLabelTask},
   {title:"บทสนทนาเลือกตอบ", hint:"👉 เลือกประโยคที่เหมาะสมที่สุดในแต่ละสถานการณ์", render:renderDialogues},
   null, // ทักษะการรู้เท่าทันสื่อใช้ ML_MODULES แทน
-  {title:"Checkเค็ม ใน LINE OA", hint:"👉 ถ่ายรูปอาหารที่กินวันนี้ แล้วส่งให้ Checkเค็ม ทาง LINE", render:renderCheckKhem},
+  null, // ทักษะการจัดการตนเองใช้ SM_MODULES แทน
   {title:"เลือกให้ใช่", hint:"👉 ในแต่ละร้าน เลือกทางที่คิดว่าโซเดียมน้อยกว่า", render:renderChoices}
 ];
 
@@ -2449,6 +2551,156 @@ function renderHiddenSodium(el){
         : `🧂 ${x.na}`);
     };
   });
+}
+
+/* ---------- ทักษะการจัดการตนเอง: กิจกรรม ---------- */
+function renderGoalStatus(el){
+  const g = loadJSON('hbp_goal');
+  el.innerHTML = g
+    ? `${goalSummaryHtml(g)}<button type="button" class="btn-gray mini-action">✏️ ปรับเป้าหมาย</button>`
+    : `<div class="act-feedback info">ยังไม่ได้ตั้งเป้าหมาย ตั้งก่อนเพื่อใช้เทียบกับโซเดียมรายสัปดาห์</div>
+       <div class="tool-actions"><button type="button" class="btn-green">🎯 ตั้งเป้าหมาย</button></div>`;
+  el.querySelector('button').onclick = ()=>openTool('goal');
+}
+
+function dateKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+
+// เช็กอินรายวัน (เก็บในเครื่องผู้เรียน): จำนวนมื้อที่ส่งรูปให้ Checkเค็ม แล้ว
+function renderMealCheckin(el){
+  const log = loadJSON('hbp_meallog') || {};
+  const today = new Date(), key = dateKey(today);
+  const days = [...Array(7)].map((_,i)=>{ const d = new Date(today); d.setDate(d.getDate()-6+i); return d; });
+  // วันต่อเนื่องที่มีการจด นับย้อนจากวันนี้ (ถ้าวันนี้ยังไม่จด เริ่มนับจากเมื่อวาน)
+  let streak = 0;
+  const d = new Date(today);
+  if(!((log[key] || 0) > 0)) d.setDate(d.getDate()-1);
+  while((log[dateKey(d)] || 0) > 0){ streak++; d.setDate(d.getDate()-1); }
+  el.innerHTML = `<div class="checkin">
+      <div class="checkin-q">วันนี้ส่งรูปไปแล้ว:</div>
+      <div class="checkin-btns">${[0,1,2,3].map(n=>`<button type="button" class="ingr${(log[key]||0)===n ? ' found' : ''}" data-n="${n}">${n===3 ? '3 มื้อขึ้นไป' : n+' มื้อ'}</button>`).join('')}</div>
+      <div class="week-dots">${days.map(d=>{ const n = log[dateKey(d)] || 0;
+        return `<div class="wd"><span class="wd-dot lv${Math.min(n,3)}">${n || ''}</span><small>${d.toLocaleDateString('th-TH',{weekday:'short'})}</small></div>`; }).join('')}</div>
+      <div class="dt-msg">${streak ? `🔥 จดต่อเนื่อง ${streak} วัน` : 'เริ่มจดวันนี้เลย!'}${(log[key]||0) >= 3 ? ' · วันนี้ครบ 3 มื้อแล้ว เยี่ยม!' : ''}</div>
+    </div>`;
+  el.querySelectorAll('[data-n]').forEach(b=>{
+    b.onclick = ()=>{
+      const cur = loadJSON('hbp_meallog') || {};
+      cur[key] = +b.dataset.n; saveJSON('hbp_meallog', cur); renderMealCheckin(el);
+    };
+  });
+}
+
+// ดึงโซเดียมรวมรายวันจาก Checkเค็ม: คืนค่า [{date:"YYYY-MM-DD", sodium:มก.}] หรือ null ถ้ายังไม่เชื่อมต่อ
+async function fetchSodiumDaily(name){
+  if(!CHECKKHEM_API) return null;
+  const res = await fetch(`${CHECKKHEM_API}?name=${encodeURIComponent(name)}`);
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+// รวมรายวันเป็นค่าเฉลี่ยรายสัปดาห์ ตาม SODIUM_RULES
+function weeklyFromDaily(records){
+  const byDate = {};
+  records.forEach(r=>{ byDate[r.date] = (byDate[r.date] || 0) + Number(r.sodium || 0); });
+  const avgOf = (start)=>{
+    const vals = [];
+    for(let i = 0; i < 7; i++){ const d = new Date(start); d.setDate(d.getDate()+i); const v = byDate[dateKey(d)]; if(v !== undefined) vals.push(v); }
+    return {days: vals.length, avg: vals.length >= SODIUM_RULES.minDays ? Math.round(vals.reduce((a,b)=>a+b,0) / vals.length) : null};
+  };
+  if(SODIUM_RULES.programStart){
+    const start = new Date(SODIUM_RULES.programStart + 'T00:00:00');
+    return SODIUM_RULES.weeks.filter(w=>!SODIUM_RULES.skipWeeks.includes(w)).map(w=>{
+      const s = new Date(start); s.setDate(s.getDate() + (w-1)*7);
+      return {label:`สัปดาห์ที่ ${w}`, ...avgOf(s)};
+    });
+  }
+  const labels = ['2 สัปดาห์ก่อน','สัปดาห์ก่อน','7 วันล่าสุด'];
+  return labels.map((label,i)=>{ const s = new Date(); s.setHours(0,0,0,0); s.setDate(s.getDate() - (3-i)*7 + 1); return {label, ...avgOf(s)}; });
+}
+
+// กราฟแท่งค่าเฉลี่ยรายสัปดาห์ เทียบเส้นเป้าหมาย (สถานะบอกทั้งสี ไอคอน และข้อความ)
+function weekChartSvg(weeks, target){
+  const W = 340, H = 220, base = 160, top = 30, bw = 60;
+  const max = Math.max(target, ...weeks.map(w=>w.avg || 0)) * 1.15;
+  const y = v=>base - (v/max) * (base-top);
+  const gap = (W - weeks.length*bw) / (weeks.length+1);
+  const bars = weeks.map((w,i)=>{
+    const x = gap + i*(bw+gap), cx = x + bw/2;
+    if(w.avg === null) return `<text x="${cx}" y="${base-8}" class="wc-none">ไม่มีข้อมูล</text><text x="${cx}" y="${base+20}" class="wc-lbl">${w.label}</text>`;
+    const ok = w.avg <= target, yt = y(w.avg), r = 4;
+    return `<g><title>${w.label}: เฉลี่ย ${fmt(w.avg)} มก./วัน (${w.days} วัน) ${ok ? 'ถึงเป้า' : 'เกินเป้า'}</title>
+      <path d="M${x} ${base} V${yt+r} Q${x} ${yt} ${x+r} ${yt} H${x+bw-r} Q${x+bw} ${yt} ${x+bw} ${yt+r} V${base} Z" class="${ok ? 'wc-ok' : 'wc-over'}"/>
+      <text x="${cx}" y="${yt-6}" class="wc-val">${fmt(w.avg)}</text>
+      <text x="${cx}" y="${base+20}" class="wc-lbl">${w.label}</text>
+      <text x="${cx}" y="${base+40}" class="wc-st">${ok ? '✅ ถึงเป้า' : '⚠️ เกินเป้า'}</text></g>`;
+  }).join('');
+  return `<div class="wc-legend"><span class="wc-dash"></span>เป้าหมายของฉัน ${fmt(target)} มก./วัน</div>
+  <svg class="week-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="โซเดียมเฉลี่ยรายสัปดาห์เทียบเป้าหมาย ${fmt(target)} มก. ต่อวัน">
+    <line x1="0" x2="${W}" y1="${base}" y2="${base}" class="wc-axis"/>
+    <line x1="0" x2="${W}" y1="${y(target)}" y2="${y(target)}" class="wc-goal"/>
+    ${bars}
+  </svg>`;
+}
+
+async function renderWeeklySodium(el){
+  const g = loadJSON('hbp_goal');
+  if(!g){
+    el.innerHTML = `<div class="act-feedback info">ตั้งเป้าหมายก่อน กราฟจะแสดงเส้นเป้าหมายให้เทียบ</div><div class="tool-actions"><button type="button" class="btn-green">🎯 ตั้งเป้าหมาย</button></div>`;
+    el.querySelector('button').onclick = ()=>openTool('goal');
+    return;
+  }
+  if(!CHECKKHEM_API){
+    el.innerHTML = `<div class="act-feedback info">📡 กำลังเชื่อมต่อข้อมูลจาก Checkเค็ม เร็ว ๆ นี้กราฟจะแสดงที่นี่ ระหว่างนี้ดูสรุปโซเดียมรายวันได้ในแชต LINE
+      (เป้าหมายของคุณ: ไม่เกิน ${fmt(g.target)} มก./วัน)</div>
+      <div class="tool-actions"><a class="btn-line" href="${CHECK_KHEM_URL}" target="_blank" rel="noopener">💬 ดูผลใน LINE</a></div>`;
+    return;
+  }
+  el.innerHTML = '<div class="act-feedback info">⏳ กำลังโหลดข้อมูล...</div>';
+  try{
+    const records = await fetchSodiumDaily(studentName());
+    const weeks = weeklyFromDaily(records || []);
+    if(!weeks.some(w=>w.avg !== null)){ el.innerHTML = '<div class="act-feedback info">ยังไม่มีข้อมูลในช่วงนี้ ส่งรูปอาหารให้ Checkเค็ม ทุกมื้อ แล้วกลับมาดูใหม่</div>'; return; }
+    const last = [...weeks].reverse().find(w=>w.avg !== null);
+    el.innerHTML = `${weekChartSvg(weeks, g.target)}
+      <table class="week-table"><thead><tr><th>ช่วงเวลา</th><th>เฉลี่ย (มก./วัน)</th><th>บันทึก (วัน)</th></tr></thead>
+      <tbody>${weeks.map(w=>`<tr><td>${w.label}</td><td>${w.avg === null ? '-' : fmt(w.avg)}</td><td>${w.days}</td></tr>`).join('')}</tbody></table>
+      <div class="act-feedback ${last.avg <= g.target ? 'ok' : 'bad'}">${last.avg <= g.target
+        ? `✅ ${last.label} ถึงเป้าหมายแล้ว ทำต่อไป!`
+        : `⚠️ ${last.label} ยังเกินเป้าหมาย ${fmt(last.avg - g.target)} มก./วัน ลองดูขั้นถัดไปว่าอะไรเป็นอุปสรรค`}</div>`;
+  }catch(err){
+    el.innerHTML = '<div class="act-feedback bad">โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง หรือดูผลในแชต LINE</div>';
+  }
+}
+
+function renderBarriers(el){
+  const saved = loadJSON('hbp_barriers') || {items:[], other:''};
+  el.innerHTML = `<div class="check-list">${SM_BARRIERS.map((b,i)=>{
+      const on = saved.items.includes(b.k);
+      return `<label class="check-item${on ? ' checked' : ''}"><input type="checkbox" data-i="${i}" ${on ? 'checked' : ''}><span class="ci-text">${b.t}</span></label>`;
+    }).join('')}</div>
+    <div class="form-row" style="margin-top:12px"><label for="barOther">อื่น ๆ (ถ้ามี)</label>
+      <input id="barOther" class="act-input" style="max-width:none" maxlength="120" value="${(saved.other || '').replace(/"/g,'&quot;')}"></div>
+    <div class="tool-actions"><button type="button" class="btn-green" data-save="1">💡 ดูวิธีแก้</button></div>
+    <div class="bar-tips"></div>`;
+  el.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.onchange = ()=>cb.closest('.check-item').classList.toggle('checked', cb.checked);
+  });
+  const showTips = (items)=>{
+    const box = el.querySelector('.bar-tips');
+    box.innerHTML = items.length ? items.map(b=>`<div class="tip-card"><b>${b.t}</b><p>💡 ${b.tip}</p>
+        <button type="button" class="btn-gray mini-action" data-k="${b.k}">📖 ทบทวน: ${b.label}</button></div>`).join('')
+      : '<div class="act-feedback info">ติ๊กอย่างน้อย 1 ข้อ เพื่อดูวิธีแก้</div>';
+    box.querySelectorAll('[data-k]').forEach(btn=>btn.onclick = ()=>SM_BARRIERS.find(b=>b.k===btn.dataset.k).go());
+  };
+  if(saved.items.length) showTips(SM_BARRIERS.filter(b=>saved.items.includes(b.k)));
+  el.querySelector('[data-save]').onclick = ()=>{
+    const picked = [...el.querySelectorAll('input[type=checkbox]:checked')].map(cb=>SM_BARRIERS[cb.dataset.i]);
+    const other = el.querySelector('#barOther').value.trim();
+    showTips(picked);
+    if(!picked.length && !other) return;
+    saveJSON('hbp_barriers', {items:picked.map(b=>b.k), other});
+    sendToBackend({type:'barriers', name:studentName(), items:picked.map(b=>b.t).join(', '), other});
+  };
 }
 
 const CHECK_KHEM_URL = "https://lin.ee/oliySd9";
