@@ -767,6 +767,26 @@ button.nl-hot.active{ background:var(--yellow); }
 .sm-cycle{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
 .sm-cycle span{ background:#fff; border-radius:999px; padding:4px 12px; font-weight:700; box-shadow:var(--shadow-sm); }
 .sm-cycle span + span::before{ content:"→ "; color:var(--ink-soft); }
+/* ทักษะความรู้ความเข้าใจ */
+.bp-table td{ border-bottom:2px solid #fff; }
+.bp-table th, .bp-table td{ padding:6px 4px; }
+.bp-table td:first-child{ font-weight:700; white-space:nowrap; }
+.bp-table td:nth-child(2), .bp-table td:nth-child(3){ white-space:nowrap; }
+.organ-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
+.organ-grid div{ background:var(--yellow-soft); border-radius:14px; padding:10px 12px; line-height:1.45; }
+.organ-grid span{ font-size:1.6rem; display:block; }
+.organ-grid b{ display:block; }
+.flow{ display:flex; flex-direction:column; align-items:stretch; gap:20px; }
+.flow span{ position:relative; background:var(--sky-soft); border-radius:12px; padding:8px 12px; font-weight:600; text-align:center; }
+.flow span + span::before{ content:"▼"; position:absolute; top:-19px; left:50%; transform:translateX(-50%); color:var(--sky); font-size:0.8rem; }
+.bpq-btns{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.bp-read{ font-size:1.2rem; color:var(--red-d); }
+.risk-map{ margin-top:12px; text-align:center; }
+.rm-center{ display:inline-block; background:var(--green); color:#fff; font-weight:700; border-radius:999px; padding:10px 22px; font-size:1.15rem; box-shadow:var(--shadow-sm); }
+.rm-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:10px; }
+.rm-chip{ border-radius:999px; padding:5px 12px; background:#fff; box-shadow:var(--shadow-sm); font-weight:600; }
+.rm-chip.fixed{ background:#EEE; }
+.rm-chip.change{ background:var(--yellow-soft); }
 .checkin{ background:var(--card-solid); border-radius:var(--radius-sm); padding:14px 16px; box-shadow:var(--shadow-sm); }
 .checkin-q{ font-weight:700; margin-bottom:8px; }
 .checkin-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
@@ -1663,6 +1683,164 @@ const SM_BARRIERS = [
   {k:"forget", t:"ลืมถ่ายรูปส่ง Checkเค็ม", tip:"ตั้งเตือนในมือถือก่อนมื้ออาหาร หรือวางมือถือไว้ข้างจานก่อนกิน", label:"เปิด Checkเค็ม", go:()=>openLink(CHECK_KHEM_URL)}
 ];
 
+/* ================= เกณฑ์ระดับความดันโลหิต =================
+   ตามแนวทางสมาคมความดันโลหิตสูงแห่งประเทศไทย พ.ศ. 2562
+   ใช้ทั้งเครื่องตรวจค่าความดันด้านบน และตารางในทักษะความรู้ความเข้าใจ
+   จัดระดับจากค่าที่สูงกว่าระหว่างตัวบนกับตัวล่าง ("และ/หรือ") */
+const BP_SYS_CUTS = [120, 130, 140, 160, 180];
+const BP_DIA_CUTS = [80, 85, 90, 100, 110];
+const BP_LEVELS = [
+  {name:"เหมาะสม", short:"เหมาะสม", en:"Optimal", sys:"< 120", dia:"< 80", cls:"bp-normal", icon:"🟢",
+   advice:"ยอดเยี่ยม! รักษาพฤติกรรมกินลดเค็ม และออกกำลังกายสม่ำเสมอต่อไป"},
+  {name:"ปกติ", short:"ปกติ", en:"Normal", sys:"120–129", dia:"80–84", cls:"bp-normal", icon:"🟢",
+   advice:"อยู่ในเกณฑ์ปกติ กินลดเค็ม ออกกำลังกาย และวัดความดันปีละครั้งเป็นอย่างน้อย"},
+  {name:"สูงกว่าปกติ", short:"สูงกว่าปกติ", en:"High normal", sys:"130–139", dia:"85–89", cls:"bp-elevated", icon:"🟡",
+   advice:"กลุ่มเสี่ยง ควรเริ่มลดอาหารเค็ม ออกกำลังกายสม่ำเสมอ และวัดความดันเป็นประจำ"},
+  {name:"ความดันโลหิตสูงระดับ 1", short:"สูง ระดับ 1", en:"Grade 1", sys:"140–159", dia:"90–99", cls:"bp-high", icon:"🟠",
+   advice:"ควรวัดซ้ำในวันอื่น ถ้ายังสูงควรพบแพทย์เพื่อตรวจยืนยัน และปรับพฤติกรรมการกินอย่างจริงจัง"},
+  {name:"ความดันโลหิตสูงระดับ 2", short:"สูง ระดับ 2", en:"Grade 2", sys:"160–179", dia:"100–109", cls:"bp-veryhigh", icon:"🔴",
+   advice:"ควรพบแพทย์โดยเร็วเพื่อตรวจและรับคำแนะนำ และลดอาหารเค็มทันที"},
+  {name:"ความดันโลหิตสูงระดับ 3", short:"สูง ระดับ 3", en:"Grade 3", sys:"≥ 180", dia:"≥ 110", cls:"bp-veryhigh", icon:"🔴",
+   advice:"ความดันสูงมาก ควรพบแพทย์ทันที ถ้ามีอาการปวดศีรษะรุนแรง เจ็บหน้าอก แขนขาอ่อนแรง หรือพูดไม่ชัด โทร 1669"}
+];
+function bpLevelIndex(sys, dia){
+  const idx = (v, cuts)=>cuts.filter(c=>v >= c).length;
+  return Math.max(idx(sys, BP_SYS_CUTS), idx(dia, BP_DIA_CUTS));
+}
+const BP_TABLE_HTML = `<table class="week-table bp-table"><thead><tr><th>ระดับ</th><th>ตัวบน (SYS)</th><th>ตัวล่าง (DIA)</th></tr></thead>
+  <tbody>${BP_LEVELS.map((l,i)=>`<tr class="${l.cls}"><td>${l.icon} ${l.short}</td><td>${l.sys}</td><td>${l.dia}</td></tr>`).join('')}</tbody></table>
+  <p class="act-note">ระดับ "เหมาะสม" ต้องเข้าเกณฑ์ทั้งตัวบน<b>และ</b>ตัวล่าง ระดับอื่นใช้ตัวบน<b>และ/หรือ</b>ตัวล่าง · ถ้าค่าตัวบนกับตัวล่างอยู่คนละระดับ ให้ใช้ระดับที่สูงกว่า<br>ที่มา: แนวทางการรักษาโรคความดันโลหิตสูงในเวชปฏิบัติทั่วไป พ.ศ. 2562 สมาคมความดันโลหิตสูงแห่งประเทศไทย</p>`;
+
+/* ================= ทักษะความรู้ความเข้าใจ (สัปดาห์ที่ 1: พบหน้าครั้งที่ 1) ================= */
+const CG_INTRO = `<div class="ml-intro sm-intro">
+  <div class="sm-cycle"><span>🫀 รู้จักโรค</span><span>⚠️ ปัจจัยเสี่ยง</span><span>🧂 อาหารโซเดียมสูง/ต่ำ</span><span>📱 ใช้งานเว็บแอป</span></div>
+  <div><b>รู้ทันความดัน รู้ทันการกิน (สัปดาห์ที่ 1)</b> เข้าใจโรคความดันโลหิตสูง รู้ว่าอะไรทำให้เสี่ยง โดยเฉพาะอาหารเค็ม ประเมินการกินของตัวเอง และเริ่มใช้งานเว็บแอป mHealth</div>
+</div>`;
+
+const CG_BP_READINGS = [{s:118, d:76}, {s:134, d:86}, {s:126, d:92}, {s:152, d:88}];
+
+const CG_MYTHS = [
+  {t:"🤔 \"ไม่มีอาการอะไร แปลว่าความดันไม่สูง\"", real:false,
+   why:"ส่วนใหญ่ไม่มีอาการ จึงเรียกว่า \"ฆาตกรเงียบ\" ต้องวัดความดันเป็นประจำ"},
+  {t:"👴 \"ความดันสูงเป็นเรื่องของผู้สูงอายุเท่านั้น\"", real:false,
+   why:"วัยทำงานก็เป็นได้ โดยเฉพาะคนที่กินเค็ม น้ำหนักเกิน และไม่ค่อยออกกำลังกาย"},
+  {t:"🍞 \"อาหารที่ไม่เค็มที่ลิ้น มีโซเดียมน้อยเสมอ\"", real:false,
+   why:"โซเดียมแฝงอยู่ในผงชูรส ผงฟู ขนมปัง และอาหารแปรรูป"},
+  {t:"🧂 \"ลดเค็มช่วยป้องกันและลดความดันโลหิตได้\"", real:true,
+   why:"ลดโซเดียมทำให้ร่างกายกักเก็บน้ำน้อยลง ความดันจึงลดลง"},
+  {t:"🩺 \"วัดความดันครั้งเดียวได้ 145/92 แปลว่าเป็นโรคแน่นอน\"", real:false,
+   why:"ต้องวัดซ้ำหลายครั้งต่างวันกัน และให้แพทย์ตรวจยืนยัน"}
+];
+
+// real = true หมายถึงโซเดียมต่ำ
+const CG_FOODS = [
+  {t:"🥬 ผักสด 1 ถ้วย", real:true, why:"ผักสดโซเดียมน้อยมาก ระวังแค่น้ำจิ้ม"},
+  {t:"🌭 ไส้กรอก 1 ชิ้นใหญ่", real:false, why:"เนื้อสัตว์แปรรูป ใส่เกลือและสารกันเสีย"},
+  {t:"🐟 ปลานึ่ง (ไม่ราดซอส)", real:true, why:"ปลาสดนึ่งเปล่าโซเดียมต่ำ"},
+  {t:"🫙 ปลาร้า 1 ช้อนโต๊ะ", real:false, why:"อาหารหมักดองใช้เกลือมาก"},
+  {t:"🍎 ผลไม้สด", real:true, why:"แทบไม่มีโซเดียม ถ้าไม่จิ้มพริกเกลือ"},
+  {t:"🍜 บะหมี่กึ่งสำเร็จรูป 1 ซอง", real:false, why:"ซองเดียวมีโซเดียมเกินครึ่งของทั้งวัน"},
+  {t:"🥚 ไข่ต้ม", real:true, why:"ไข่ไม่ปรุงรสโซเดียมต่ำ"},
+  {t:"🥚 ไข่เค็ม", real:false, why:"ไข่เค็มฟองเดียวเกือบ 1 ใน 4 ของทั้งวัน"},
+  {t:"🍚 ข้าวกล้อง", real:true, why:"ข้าวหุงเองไม่เติมเกลือ โซเดียมต่ำ"},
+  {t:"🍟 มันฝรั่งทอด", real:false, why:"ขนมกรุบกรอบโรยเกลือ"},
+  {t:"🥛 นมจืด", real:true, why:"มีโซเดียมจากธรรมชาติเล็กน้อย ยังจัดว่าต่ำ"},
+  {t:"🍞 ขนมปังขาว 2 แผ่น", real:false, why:"ไม่เค็มที่ลิ้น แต่มีเกลือและผงฟู"}
+];
+
+const CG_RISKS = {
+  fixed:["อายุมากขึ้น", "มีพ่อแม่หรือพี่น้องเป็นความดันโลหิตสูง"],
+  change:["กินเค็ม", "กินผักผลไม้น้อย", "น้ำหนักเกิน / อ้วนลงพุง", "ไม่ค่อยออกกำลังกาย", "ดื่มแอลกอฮอล์", "สูบบุหรี่", "เครียด นอนไม่พอ"]
+};
+
+const CG_MODULES = [
+  {icon:"🫀", title:"รู้จักโรคความดันโลหิตสูง", sub:"ความหมาย เกณฑ์ อาการ และภาวะแทรกซ้อน",
+   content:`<div class="ml-card"><h4>💓 ความดันโลหิตคืออะไร</h4>
+      <p class="hint-p" style="color:var(--ink)">แรงที่เลือดดันผนังหลอดเลือดขณะหัวใจสูบฉีด วัดเป็น 2 ค่า หน่วย มม.ปรอท</p>
+      <div class="info3"><div class="i3 ok"><b>ค่าตัวบน (SYS)</b>แรงดันขณะหัวใจบีบตัว</div><div class="i3 ok"><b>ค่าตัวล่าง (DIA)</b>แรงดันขณะหัวใจคลายตัว</div></div>
+      <p class="ml-key">💡 <b>โรคความดันโลหิตสูง</b> คือภาวะที่ความดันสูงตั้งแต่ <b>140/90 มม.ปรอท ขึ้นไป</b> อย่างต่อเนื่อง ต้องวัดซ้ำหลายครั้ง ไม่ใช่ครั้งเดียว</p></div>
+    <div class="ml-card"><h4>📏 เกณฑ์ระดับความดันโลหิต</h4>${BP_TABLE_HTML}</div>
+    <div class="ml-card"><h4>🤫 "ฆาตกรเงียบ"</h4><ul>
+      <li>ส่วนใหญ่<b>ไม่มีอาการ</b> คนไทยจำนวนมากเป็นโดยไม่รู้ตัว จึงต้องวัดความดันเป็นประจำ</li>
+      <li>บางคนอาจปวดศีรษะ (มักปวดท้ายทอย) มึนงง ใจสั่น ตาพร่ามัว</li>
+      <li>🚨 ถ้าแขนขาอ่อนแรง พูดไม่ชัด ปากเบี้ยว เจ็บแน่นหน้าอก ต้องไปโรงพยาบาลทันที <b>โทร 1669</b></li></ul></div>
+    <div class="ml-card"><h4>💥 ถ้าปล่อยไว้ ทำลายอวัยวะสำคัญ</h4><div class="organ-grid">
+      <div><span>🧠</span><b>สมอง</b>หลอดเลือดสมองตีบหรือแตก อัมพฤกษ์ อัมพาต</div>
+      <div><span>❤️</span><b>หัวใจ</b>หัวใจขาดเลือด หัวใจโต หัวใจวาย</div>
+      <div><span>🫘</span><b>ไต</b>ไตเสื่อม ไตวาย</div>
+      <div><span>👁️</span><b>ตา</b>จอประสาทตาเสื่อม ตามัว</div>
+      <div><span>🩸</span><b>หลอดเลือด</b>หลอดเลือดแดงแข็งและตีบ</div></div></div>`,
+   acts:[
+     {title:"อ่านค่าความดันให้เป็น", hint:"👉 แต่ละค่า เลือกว่าอยู่ระดับไหน (ดูตารางด้านบนได้)", render:renderBpQuiz},
+     {title:"ความเชื่อผิด ๆ", hint:"👉 อ่านทีละข้อ แล้วตัดสินว่าจริงหรือไม่จริง", render:el=>renderClaims(el, CG_MYTHS, '✅ จริง', '❌ ไม่จริง', {verdicts:['ข้อนี้จริง:', 'ข้อนี้ไม่จริง:'], done:'🎉 รู้ทันความเชื่อผิด ๆ ครบทุกข้อ!'})}
+   ]},
+  {icon:"⚠️", title:"ปัจจัยเสี่ยง", sub:"อะไรทำให้ความดันสูง และประเมินตัวเอง",
+   content:`<div class="ml-card"><h4>🔒 ปัจจัยที่เปลี่ยนไม่ได้</h4><ul>
+      <li>อายุมากขึ้น</li><li>มีพ่อแม่หรือพี่น้องเป็นโรคความดันโลหิตสูง</li>
+      <li>เพศ: ผู้ชายเสี่ยงเร็วกว่า ผู้หญิงเสี่ยงเพิ่มขึ้นหลังหมดประจำเดือน</li></ul></div>
+    <div class="ml-card"><h4>🔓 ปัจจัยที่เปลี่ยนได้ (จุดที่เราแก้ได้)</h4><ul>
+      <li>🧂 <b>กินเค็ม</b> ปัจจัยด้านอาหารที่สำคัญที่สุด</li>
+      <li>🥬 กินผักผลไม้น้อย</li>
+      <li>⚖️ น้ำหนักเกินหรืออ้วนลงพุง (รอบเอวเกิน: ชาย 90 ซม. หญิง 80 ซม.)</li>
+      <li>🛋️ ไม่ค่อยออกกำลังกาย</li>
+      <li>🍺 ดื่มแอลกอฮอล์ และ 🚬 สูบบุหรี่</li>
+      <li>😣 เครียดเรื้อรัง นอนไม่พอ</li>
+      <li>มีโรคร่วม เช่น เบาหวาน โรคไต</li></ul></div>
+    <div class="ml-card"><h4>🍽️ ปัจจัยเสี่ยงด้านอาหาร</h4><table class="week-table"><thead><tr><th>ปัจจัย</th><th>ตัวอย่าง</th></tr></thead><tbody>
+      <tr><td>โซเดียมสูง</td><td>เครื่องปรุง อาหารแปรรูป หมักดอง อาหารสำเร็จรูป</td></tr>
+      <tr><td>ไขมันอิ่มตัวสูง</td><td>ของทอด หนังสัตว์ กะทิ เนื้อติดมัน</td></tr>
+      <tr><td>น้ำตาลสูง (ทำให้น้ำหนักเกิน)</td><td>ขนมหวาน น้ำหวาน ชานมไข่มุก</td></tr>
+      <tr><td>ผักผลไม้น้อย</td><td>กินผักน้อยกว่าครึ่งจานในแต่ละมื้อ</td></tr>
+      <tr><td>แอลกอฮอล์</td><td>เหล้า เบียร์</td></tr></tbody></table></div>
+    <div class="ml-card"><h4>🔁 โซเดียมทำให้ความดันขึ้นได้อย่างไร</h4><div class="flow">
+      <span>🧂 กินเค็มมาก</span><span>💧 ร่างกายกักเก็บน้ำ</span><span>🩸 ปริมาณเลือดเพิ่ม</span><span>💓 หัวใจทำงานหนัก แรงดันในหลอดเลือดสูงขึ้น</span><span>📈 ความดันโลหิตสูง</span></div></div>`,
+   acts:[
+     {title:"ประเมินความเสี่ยงของฉัน", hint:"👉 ติ๊กข้อที่ตรงกับการกินของคุณในช่วง 1 เดือนที่ผ่านมา", render:renderRisk},
+     {title:"การ์ดปัจจัยเสี่ยงของฉัน (ใช้ทำ Mind map ในกลุ่ม)", hint:"👉 ติ๊กปัจจัยที่ตรงกับตัวเอง ระบบจะสรุปเป็นแผนภาพไว้ใช้คุยในกลุ่ม", render:renderRiskMap}
+   ]},
+  {icon:"🧂", title:"อาหารโซเดียมสูง/ต่ำ", sub:"รู้ว่าโซเดียมซ่อนอยู่ที่ไหน", infographics:true,
+   content:`<div class="ml-card"><h4>🔢 ตัวเลขที่ต้องจำ</h4><div class="num3">
+      <div><b>2,000</b><span>มก./วัน ไม่เกินนี้<br>(องค์การอนามัยโลก กรมอนามัย)</span></div>
+      <div><b>1 ช้อนชา</b><span>เกลือ ≈ โซเดียม<br>2,000 มก. = ทั้งวัน</span></div>
+      <div><b>3,636</b><span>มก./วัน ที่คนไทย<br>กินเฉลี่ย เกือบ 2 เท่า</span></div></div></div>
+    <div class="ml-card"><h4>🔴 6 กลุ่มอาหารโซเดียมสูง</h4><table class="week-table"><thead><tr><th>กลุ่ม</th><th>ตัวอย่าง (โซเดียมโดยประมาณ)</th></tr></thead><tbody>
+      <tr><td>1. เครื่องปรุงรส</td><td>น้ำปลา 1 ช้อนโต๊ะ ≈ 1,350 มก. · ซีอิ๊วขาว 1 ช้อนโต๊ะ ≈ 1,200 มก. · ผงปรุงรส 1 ช้อนชา ≈ 950 มก. · ซุปก้อน 1 ก้อน ≈ 1,760 มก.</td></tr>
+      <tr><td>2. ไม่เค็มแต่มีโซเดียม</td><td>ผงชูรส 1 ช้อนชา ≈ 490 มก. · ผงฟูในขนมปังและเบเกอรี่</td></tr>
+      <tr><td>3. อาหารหมักดอง</td><td>ปลาร้า ผักดอง ไข่เค็ม ปลาเค็ม</td></tr>
+      <tr><td>4. อาหารแปรรูป</td><td>ไส้กรอก หมูยอ แหนม ลูกชิ้น แฮม</td></tr>
+      <tr><td>5. อาหารสำเร็จรูป</td><td>บะหมี่กึ่งสำเร็จรูป 1 ซอง ≈ 1,500 มก. · โจ๊กคัพ · อาหารกระป๋อง</td></tr>
+      <tr><td>6. ขนมกรุบกรอบและน้ำจิ้ม</td><td>มันฝรั่งทอด สาหร่ายปรุงรส น้ำจิ้มซีฟู้ด น้ำจิ้มสุกี้</td></tr></tbody></table>
+      <p class="act-note">* ตัวเลขเป็นค่าประมาณ ขึ้นกับยี่ห้อและสูตร</p></div>
+    <div class="ml-card"><h4>🟢 อาหารโซเดียมต่ำ</h4><ul>
+      <li>ผักสด ผลไม้สด</li><li>เนื้อสัตว์สด ปลา ไข่ ที่ปรุงเองโดยไม่ใส่เครื่องปรุงมาก</li>
+      <li>ข้าว ข้าวกล้อง ธัญพืช</li><li>นมจืด</li><li>ถั่วต่าง ๆ ที่ไม่โรยเกลือ</li></ul></div>
+    <div class="ml-card"><h4>🚦 อาหารไฟจราจร</h4><div class="info3">
+      <div class="i3 ok"><b>🟢 กินได้</b>ผัก ผลไม้สด ปลานึ่ง ไข่ต้ม ข้าวกล้อง</div>
+      <div class="i3 mid"><b>🟡 กินพอประมาณ</b>แกงจืด ผัดผัก ก๋วยเตี๋ยวที่ไม่ซดน้ำซุป</div>
+      <div class="i3 bad"><b>🔴 ควรเลี่ยง</b>อาหารหมักดอง อาหารแปรรูป บะหมี่กึ่งสำเร็จรูป ส้มตำปูปลาร้า</div></div>
+      <p class="ml-key">🌿 <b>ปรุงลดเค็ม:</b> ต้ม นึ่ง ย่าง แทนการทอด · ใช้สมุนไพร มะนาว พริก กระเทียม แทนเครื่องปรุง · ชิมก่อนปรุง · ลดเครื่องปรุงทีละน้อย</p></div>`,
+   acts:[
+     {title:"โซเดียมซ่อนอยู่ที่ไหน?", hint:"👉 แตะการ์ดเครื่องปรุงแต่ละใบ เพื่อดูว่ามีโซเดียมกี่มิลลิกรัม", render:renderSodiumCards},
+     {title:"แยกอาหารโซเดียมสูง/ต่ำ", hint:"👉 อาหารแต่ละอย่าง โซเดียมสูงหรือต่ำ?", render:el=>renderClaims(el, CG_FOODS, '🟢 โซเดียมต่ำ', '🔴 โซเดียมสูง', {verdicts:['โซเดียมต่ำ:', 'โซเดียมสูง:'], done:'🎉 แยกอาหารโซเดียมสูง/ต่ำได้ถูกทุกข้อ!'})}
+   ]},
+  {icon:"📱", title:"ใช้งานเว็บแอป mHealth", sub:"เริ่มต้นใช้งานและ LINE OA",
+   content:`<div class="ml-card"><h4>🧭 เมนูหลักของเว็บแอป</h4><div class="organ-grid">
+      <div><span>🩺</span><b>ตรวจค่าความดัน</b>กรอกค่าที่วัดได้ ดูระดับพร้อมคำแนะนำ</div>
+      <div><span>🗓️</span><b>แผน 8 สัปดาห์</b>ดูว่าแต่ละสัปดาห์ต้องทำอะไร</div>
+      <div><span>📸</span><b>Checkเค็ม (LINE OA)</b>ส่งรูปอาหาร ดูโซเดียมรายวัน</div>
+      <div><span>📚</span><b>เนื้อหา 6 ทักษะ</b>ดูคลิป อ่าน ลงมือทำ เช็กความเข้าใจ</div>
+      <div><span>🎮</span><b>เกม</b>วิ่งหนีเค็ม สะสมเหรียญแลกของรางวัล</div>
+      <div><span>📊</span><b>ผลคะแนน</b>ดูคะแนนก่อนและหลังเรียน</div></div></div>
+    <div class="ml-card"><h4>⚠️ ข้อควรระวัง</h4><ul>
+      <li>ใช้<b>ชื่อเดิม</b>ทุกครั้ง ระบบใช้ชื่อเก็บข้อมูลของแต่ละคน</li>
+      <li>ใช้<b>มือถือเครื่องเดิม</b>ตลอดโปรแกรม</li>
+      <li>อย่ากด <b>"ออกจากระบบ"</b> ระหว่างโปรแกรม คะแนนและความก้าวหน้าในเครื่องจะถูกล้าง</li></ul></div>`,
+   acts:[
+     {title:"เช็กลิสต์เริ่มต้นใช้งาน", hint:"👉 ทำให้ครบทุกข้อ แล้วกดบันทึก", render:renderChecklist},
+     {title:"ไปต่อ", hint:"👉 ดูว่าสัปดาห์ต่อไปต้องทำอะไร", render:el=>{ el.innerHTML = '<div class="tool-actions" style="margin-top:0"><button type="button" class="btn-green">🗓️ เปิดแผน 8 สัปดาห์</button></div>'; el.querySelector('button').onclick = ()=>goSection('plan'); }}
+   ]}
+];
+
 const CHOICES = [
   {place:"🍜 ร้านก๋วยเตี๋ยว", opts:[
     {t:"ซดน้ำซุปจนหมดชาม", mg:1600},
@@ -2024,23 +2202,14 @@ function checkBP(){
   if(sys < 90 || dia < 60){
     cls='bp-low'; title='💧 ความดันต่ำกว่าปกติ'; levelPlain='ต่ำกว่าปกติ';
     advice='ควรพักผ่อน ดื่มน้ำให้เพียงพอ หากมีอาการหน้ามืด วิงเวียน ควรปรึกษาแพทย์';
-  } else if(sys < 120 && dia < 80){
-    cls='bp-normal'; title='🟢 ปกติ (Normal)'; levelPlain='ปกติ';
-    advice='ยอดเยี่ยม! รักษาพฤติกรรมการกินอาหารลดเค็มและออกกำลังกายอย่างสม่ำเสมอต่อไป';
-  } else if(sys < 140 && dia < 90){
-    cls='bp-elevated'; title='🟡 เริ่มเสี่ยง (Elevated)'; levelPlain='เริ่มเสี่ยง';
-    advice='เริ่มลดอาหารเค็ม ออกกำลังกายสม่ำเสมอ และตรวจวัดความดันเป็นประจำ';
-  } else if(sys < 160 && dia < 100){
-    cls='bp-high'; title='🟠 สูง (High)'; levelPlain='สูง';
-    advice='ควรปรับพฤติกรรมการกินอย่างจริงจังและปรึกษาแพทย์เพื่อรับคำแนะนำเพิ่มเติม';
   } else {
-    cls='bp-veryhigh'; title='🔴 สูงมาก (Very High)'; levelPlain='สูงมาก';
-    advice='ควรพบแพทย์โดยเร็วที่สุด งดอาหารเค็มโดยเด็ดขาด และติดตามอาการอย่างใกล้ชิด';
+    const lv = BP_LEVELS[bpLevelIndex(sys, dia)];
+    cls = lv.cls; title = `${lv.icon} ${lv.name} (${lv.en})`; levelPlain = lv.name; advice = lv.advice;
   }
   box.style.display='block';
   box.style.background='';
   box.className = cls;
-  box.innerHTML = `<div style="font-size:1.15rem;">${title}</div><div style="margin-top:6px; font-weight:normal;">ค่าที่กรอก: ${sys}/${dia} มม.ปรอท</div><div style="margin-top:8px;">💡 คำแนะนำ: ${advice}</div>`;
+  box.innerHTML = `<div style="font-size:1.15rem;">${title}</div><div style="margin-top:6px; font-weight:normal;">ค่าที่กรอก: ${sys}/${dia} มม.ปรอท</div><div style="margin-top:8px;">💡 คำแนะนำ: ${advice}</div><div style="margin-top:6px; font-size:0.85rem; font-weight:normal; opacity:0.8;">เกณฑ์สมาคมความดันโลหิตสูงแห่งประเทศไทย พ.ศ. 2562 · ผลจากการวัดครั้งเดียวยังวินิจฉัยโรคไม่ได้</div>`;
 
   sendToBackend({
     type:'bp',
@@ -2196,6 +2365,7 @@ function buildTabs(){
 
 // ทักษะที่แบ่งเป็นเรื่องย่อย: แต่ละเรื่อง = 1 ขั้น มีสาระ + กิจกรรมในขั้นเดียวกัน
 const SKILL_MODULES = {
+  0: {intro: CG_INTRO, modules: CG_MODULES},
   3: {intro: ML_INTRO, modules: ML_MODULES},
   4: {intro: SM_INTRO, modules: SM_MODULES},
   5: {intro: DS_INTRO, modules: DS_MODULES}
@@ -2332,13 +2502,66 @@ function renderCheck(idx){
 
 /* ================= STEP 3: ACTIVITIES ================= */
 const ACTIVITIES = [
-  {title:"โซเดียมซ่อนอยู่ที่ไหน?", hint:"👉 แตะการ์ดเครื่องปรุงแต่ละใบ เพื่อดูว่ามีโซเดียมกี่มิลลิกรัม", render:renderSodiumCards},
+  null, // ทักษะความรู้ความเข้าใจใช้ CG_MODULES แทน
   {title:"นักสืบฉลาก", hint:"👉 อ่านฉลากแล้วคำนวณ: โซเดียมต่อหนึ่งหน่วยบริโภค × จำนวนหน่วยบริโภคต่อซอง จากนั้นเปรียบเทียบ 3 ยี่ห้อ", render:renderLabelTask},
   {title:"บทสนทนาเลือกตอบ", hint:"👉 เลือกประโยคที่เหมาะสมที่สุดในแต่ละสถานการณ์", render:renderDialogues},
   null, // ทักษะการรู้เท่าทันสื่อใช้ ML_MODULES แทน
   null, // ทักษะการจัดการตนเองใช้ SM_MODULES แทน
   null  // ทักษะการตัดสินใจใช้ DS_MODULES แทน
 ];
+
+/* ---------- ทักษะความรู้ความเข้าใจ: กิจกรรม ---------- */
+// อ่านค่าความดัน: เลือกระดับตามเกณฑ์สมาคมฯ ใช้ค่าที่สูงกว่าระหว่างตัวบน/ตัวล่าง
+function renderBpQuiz(el){
+  const short = ["เหมาะสม", "ปกติ", "สูงกว่าปกติ", "สูงระดับ 1", "สูงระดับ 2", "สูงระดับ 3"];
+  const idxOf = (v, cuts)=>cuts.filter(c=>v >= c).length;
+  el.innerHTML = CG_BP_READINGS.map((r,i)=>`<div class="find-card" data-r="${i}">
+      <div class="find-q">${i+1}. วัดได้ <b class="bp-read">${r.s}/${r.d}</b> มม.ปรอท อยู่ระดับไหน?</div>
+      <div class="bpq-btns">${short.map((n,k)=>`<button type="button" class="btn-gray mini-action" data-k="${k}">${n}</button>`).join('')}</div>
+      <div class="act-feedback"></div></div>`).join('');
+  el.querySelectorAll('[data-r]').forEach(card=>{
+    const r = CG_BP_READINGS[card.dataset.r];
+    const ans = bpLevelIndex(r.s, r.d);
+    const si = idxOf(r.s, BP_SYS_CUTS), di = idxOf(r.d, BP_DIA_CUTS);
+    card.querySelectorAll('[data-k]').forEach(b=>{
+      b.onclick = ()=>{
+        const ok = +b.dataset.k === ans;
+        const why = si === di
+          ? `ตัวบน ${r.s} และตัวล่าง ${r.d} อยู่ระดับ "${short[ans]}" ทั้งคู่`
+          : `ตัวบน ${r.s} อยู่ระดับ "${short[si]}" ตัวล่าง ${r.d} อยู่ระดับ "${short[di]}" จึงใช้ระดับที่สูงกว่า คือ "${short[ans]}"`;
+        setFeedback(card.querySelector('.act-feedback'), ok ? 'ok' : 'bad', `${ok ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูก ลองอีกครั้ง'}${ok ? ' ' + why : ''}`);
+      };
+    });
+  });
+}
+
+// การ์ดปัจจัยเสี่ยงของฉัน: ติ๊กแล้วสรุปเป็นแผนภาพรอบตัว "ฉัน" ใช้คุยในกลุ่ม
+function renderRiskMap(el){
+  const saved = loadJSON('hbp_riskmap') || [];
+  const all = [...CG_RISKS.fixed.map(t=>({t, fixed:true})), ...CG_RISKS.change.map(t=>({t, fixed:false}))];
+  const item = (r,i)=>`<label class="check-item${saved.includes(r.t) ? ' checked' : ''}"><input type="checkbox" data-i="${i}"${saved.includes(r.t) ? ' checked' : ''}><span class="ci-text">${r.t}</span></label>`;
+  el.innerHTML = `<div class="step-subhead" style="margin-top:0">🔒 เปลี่ยนไม่ได้</div>
+    <div class="check-list">${all.map((r,i)=>r.fixed ? item(r,i) : '').join('')}</div>
+    <div class="step-subhead">🔓 เปลี่ยนได้</div>
+    <div class="check-list">${all.map((r,i)=>r.fixed ? '' : item(r,i)).join('')}</div>
+    <div class="tool-actions"><button type="button" class="btn-green" data-save="1">🗺️ สรุปเป็นแผนภาพ</button></div>
+    <div class="risk-map hidden"></div>`;
+  el.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.onchange = ()=>cb.closest('.check-item').classList.toggle('checked', cb.checked);
+  });
+  const draw = ()=>{
+    const picked = [...el.querySelectorAll('input:checked')].map(cb=>all[cb.dataset.i]);
+    saveJSON('hbp_riskmap', picked.map(r=>r.t));
+    const box = el.querySelector('.risk-map');
+    box.classList.remove('hidden');
+    const ch = picked.filter(r=>!r.fixed);
+    box.innerHTML = `<div class="rm-center">🙂 ฉัน</div>
+      <div class="rm-chips">${picked.length ? picked.map(r=>`<span class="rm-chip ${r.fixed ? 'fixed' : 'change'}">${r.fixed ? '🔒' : '🔓'} ${r.t}</span>`).join('') : '<span class="rm-chip">ยังไม่ได้เลือกปัจจัยใด</span>'}</div>
+      <p class="ml-key">${ch.length ? `💪 มี <b>${ch.length}</b> ปัจจัยที่คุณเปลี่ยนได้ เลือก 1 ข้อที่จะเริ่มแก้ตั้งแต่สัปดาห์นี้ แล้วนำไปคุยในกลุ่ม` : '👍 ยังไม่มีปัจจัยที่เปลี่ยนได้ รักษาพฤติกรรมดี ๆ นี้ไว้'}</p>`;
+  };
+  el.querySelector('[data-save]').onclick = draw;
+  if(saved.length) draw();
+}
 
 function renderSodiumCards(el){
   el.innerHTML = `<div class="flip-grid">${SODIUM_CARDS.map(c=>{
@@ -2461,11 +2684,14 @@ function renderDialogues(el){
 }
 
 // ตัดสินข้อความทีละข้อ: items = [{t, real, why}], ปุ่มเชื่อได้ (yes) / ไม่ควรเชื่อ (no)
-function renderClaims(el, items, yesLabel, noLabel){
+function renderClaims(el, items, yesLabel, noLabel, opts){
+  opts = opts || {};
+  const verdicts = opts.verdicts || ["ข้อนี้เชื่อได้:", "ข้อนี้ต้องสงสัย:"];
+  const doneMsg = opts.done || "🎉 รู้เท่าทันสื่อสุด ๆ!";
   let i = 0, score = 0;
   const show = ()=>{
     if(i >= items.length){
-      el.innerHTML = `<div class="tf-card">🏆 คุณตอบถูก ${score}/${items.length} ข้อ<br>${score===items.length ? '🎉 รู้เท่าทันสื่อสุด ๆ!' : 'ทบทวนเหตุผลแล้วลองใหม่ได้นะ'}</div>
+      el.innerHTML = `<div class="tf-card">🏆 คุณตอบถูก ${score}/${items.length} ข้อ<br>${score===items.length ? doneMsg : 'ทบทวนเหตุผลแล้วลองใหม่ได้นะ'}</div>
         <div class="tf-btns"><button type="button" class="btn-green">🔄 เล่นอีกครั้ง</button></div>`;
       el.querySelector('.tf-btns button').onclick = ()=>{ i = 0; score = 0; show(); };
       return;
@@ -2480,7 +2706,7 @@ function renderClaims(el, items, yesLabel, noLabel){
       b.onclick = ()=>{
         const ok = (b.dataset.ans === '1') === it.real;
         if(ok) score++;
-        setFeedback(fb, ok ? 'ok' : 'bad', `${ok ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูก'} ${it.real ? 'ข้อนี้เชื่อได้:' : 'ข้อนี้ต้องสงสัย:'} ${it.why}`);
+        setFeedback(fb, ok ? 'ok' : 'bad', `${ok ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูก'} ${it.real ? verdicts[0] : verdicts[1]} ${it.why}`);
         const btns = el.querySelector('.tf-btns');
         btns.innerHTML = `<button type="button" class="btn-green">${i === items.length-1 ? '🏁 ดูผลรวม' : 'ข้อต่อไป ➡'}</button>`;
         btns.querySelector('button').onclick = ()=>{ i++; show(); };
