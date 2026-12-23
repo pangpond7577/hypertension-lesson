@@ -1686,16 +1686,19 @@ const SM_BARRIERS = [
 /* ================= เกณฑ์ระดับความดันโลหิต =================
    ตามแนวทางสมาคมความดันโลหิตสูงแห่งประเทศไทย พ.ศ. 2562
    ใช้ทั้งเครื่องตรวจค่าความดันด้านบน และตารางในทักษะความรู้ความเข้าใจ
-   จัดระดับจากค่าที่สูงกว่าระหว่างตัวบนกับตัวล่าง ("และ/หรือ") */
-const BP_SYS_CUTS = [120, 130, 140, 160, 180];
-const BP_DIA_CUTS = [80, 85, 90, 100, 110];
+   ตารางที่ 5 การจำแนกความรุนแรงของระดับความดันโลหิตที่วัดจากสถานพยาบาล (อายุ 18 ปีขึ้นไป)
+   จัดระดับจากค่าที่สูงกว่าระหว่างตัวบนกับตัวล่าง ("และ/หรือ")
+   ตัวล่างน้อยกว่า 80 ไม่ดันระดับขึ้น (Optimal/Normal แยกกันด้วยตัวบนเท่านั้น) */
+const BP_SYS_CUTS = [[120,1], [130,2], [140,3], [160,4], [180,5]];
+const BP_DIA_CUTS = [[80,2], [90,3], [100,4], [110,5]];
+const bpPartIndex = (v, cuts)=>cuts.reduce((lv,[c,l])=>v >= c ? l : lv, 0);
 const BP_LEVELS = [
   {name:"เหมาะสม", short:"เหมาะสม", en:"Optimal", sys:"< 120", dia:"< 80", cls:"bp-normal", icon:"🟢",
    advice:"ยอดเยี่ยม! รักษาพฤติกรรมกินลดเค็ม และออกกำลังกายสม่ำเสมอต่อไป"},
-  {name:"ปกติ", short:"ปกติ", en:"Normal", sys:"120–129", dia:"80–84", cls:"bp-normal", icon:"🟢",
+  {name:"ปกติ", short:"ปกติ", en:"Normal", sys:"120–129", dia:"< 80", cls:"bp-normal", icon:"🟢",
    advice:"อยู่ในเกณฑ์ปกติ กินลดเค็ม ออกกำลังกาย และวัดความดันปีละครั้งเป็นอย่างน้อย"},
-  {name:"สูงกว่าปกติ", short:"สูงกว่าปกติ", en:"High normal", sys:"130–139", dia:"85–89", cls:"bp-elevated", icon:"🟡",
-   advice:"กลุ่มเสี่ยง ควรเริ่มลดอาหารเค็ม ออกกำลังกายสม่ำเสมอ และวัดความดันเป็นประจำ"},
+  {name:"ความดันโลหิตเสี่ยง", short:"เสี่ยง", en:"BP at risk", sys:"130–139", dia:"80–89", cls:"bp-elevated", icon:"🟡",
+   advice:"ระดับเสี่ยง มีโอกาสเกิดโรคหัวใจและหลอดเลือดเพิ่มขึ้น ควรลดอาหารเค็ม ออกกำลังกายสม่ำเสมอ และวัดความดันเป็นประจำ"},
   {name:"ความดันโลหิตสูงระดับ 1", short:"สูง ระดับ 1", en:"Grade 1", sys:"140–159", dia:"90–99", cls:"bp-high", icon:"🟠",
    advice:"ควรวัดซ้ำในวันอื่น ถ้ายังสูงควรพบแพทย์เพื่อตรวจยืนยัน และปรับพฤติกรรมการกินอย่างจริงจัง"},
   {name:"ความดันโลหิตสูงระดับ 2", short:"สูง ระดับ 2", en:"Grade 2", sys:"160–179", dia:"100–109", cls:"bp-veryhigh", icon:"🔴",
@@ -1704,12 +1707,19 @@ const BP_LEVELS = [
    advice:"ความดันสูงมาก ควรพบแพทย์ทันที ถ้ามีอาการปวดศีรษะรุนแรง เจ็บหน้าอก แขนขาอ่อนแรง หรือพูดไม่ชัด โทร 1669"}
 ];
 function bpLevelIndex(sys, dia){
-  const idx = (v, cuts)=>cuts.filter(c=>v >= c).length;
-  return Math.max(idx(sys, BP_SYS_CUTS), idx(dia, BP_DIA_CUTS));
+  return Math.max(bpPartIndex(sys, BP_SYS_CUTS), bpPartIndex(dia, BP_DIA_CUTS));
+}
+// ชนิดความดันสูงเฉพาะตัวบน/ตัวล่าง (ตารางที่ 5)
+function bpIsolatedType(sys, dia){
+  if(sys >= 140 && dia < 90) return "Isolated systolic hypertension (ISH): ตัวบนสูงตั้งแต่ 140 แต่ตัวล่างน้อยกว่า 90";
+  if(sys < 140 && dia >= 90) return "Isolated diastolic hypertension (IDH): ตัวล่างสูงตั้งแต่ 90 แต่ตัวบนน้อยกว่า 140";
+  return "";
 }
 const BP_TABLE_HTML = `<table class="week-table bp-table"><thead><tr><th>ระดับ</th><th>ตัวบน (SYS)</th><th>ตัวล่าง (DIA)</th></tr></thead>
-  <tbody>${BP_LEVELS.map((l,i)=>`<tr class="${l.cls}"><td>${l.icon} ${l.short}</td><td>${l.sys}</td><td>${l.dia}</td></tr>`).join('')}</tbody></table>
-  <p class="act-note">ระดับ "เหมาะสม" ต้องเข้าเกณฑ์ทั้งตัวบน<b>และ</b>ตัวล่าง ระดับอื่นใช้ตัวบน<b>และ/หรือ</b>ตัวล่าง · ถ้าค่าตัวบนกับตัวล่างอยู่คนละระดับ ให้ใช้ระดับที่สูงกว่า<br>ที่มา: แนวทางการรักษาโรคความดันโลหิตสูงในเวชปฏิบัติทั่วไป พ.ศ. 2562 สมาคมความดันโลหิตสูงแห่งประเทศไทย</p>`;
+  <tbody>${BP_LEVELS.map((l,i)=>`<tr class="${l.cls}"><td>${l.icon} ${l.short}</td><td>${l.sys}</td><td>${l.dia}</td></tr>`).join('')}
+  <tr class="bp-high"><td style="white-space:normal">ISH<br><small>ตัวบนสูงอย่างเดียว</small></td><td>≥ 140</td><td>< 90</td></tr>
+  <tr class="bp-high"><td style="white-space:normal">IDH<br><small>ตัวล่างสูงอย่างเดียว</small></td><td>< 140</td><td>≥ 90</td></tr></tbody></table>
+  <p class="act-note">ระดับ "เหมาะสม" ISH และ IDH ต้องเข้าเกณฑ์ทั้งตัวบน<b>และ</b>ตัวล่าง ระดับอื่นใช้ตัวบน<b>และ/หรือ</b>ตัวล่าง · ถ้าค่าตัวบนกับตัวล่างอยู่คนละระดับ ให้ใช้ระดับที่สูงกว่า<br>ที่มา: แนวทางการรักษาโรคความดันโลหิตสูงในเวชปฏิบัติทั่วไป พ.ศ. 2562 สมาคมความดันโลหิตสูงแห่งประเทศไทย (ตารางที่ 5)</p>`;
 
 /* ================= ทักษะความรู้ความเข้าใจ (สัปดาห์ที่ 1: พบหน้าครั้งที่ 1) ================= */
 const CG_INTRO = `<div class="ml-intro sm-intro">
@@ -1717,7 +1727,7 @@ const CG_INTRO = `<div class="ml-intro sm-intro">
   <div><b>รู้ทันความดัน รู้ทันการกิน (สัปดาห์ที่ 1)</b> เข้าใจโรคความดันโลหิตสูง รู้ว่าอะไรทำให้เสี่ยง โดยเฉพาะอาหารเค็ม ประเมินการกินของตัวเอง และเริ่มใช้งานเว็บแอป mHealth</div>
 </div>`;
 
-const CG_BP_READINGS = [{s:118, d:76}, {s:134, d:86}, {s:126, d:92}, {s:152, d:88}];
+const CG_BP_READINGS = [{s:118, d:76}, {s:126, d:74}, {s:124, d:84}, {s:126, d:92}, {s:152, d:88}];
 
 const CG_MYTHS = [
   {t:"🤔 \"ไม่มีอาการอะไร แปลว่าความดันไม่สูง\"", real:false,
@@ -2205,6 +2215,8 @@ function checkBP(){
   } else {
     const lv = BP_LEVELS[bpLevelIndex(sys, dia)];
     cls = lv.cls; title = `${lv.icon} ${lv.name} (${lv.en})`; levelPlain = lv.name; advice = lv.advice;
+    const iso = bpIsolatedType(sys, dia);
+    if(iso){ advice = `<b>${iso}</b><br>` + advice; levelPlain += ' (' + iso.split(' (')[1].split(')')[0] + ')'; }
   }
   box.style.display='block';
   box.style.background='';
@@ -2513,8 +2525,7 @@ const ACTIVITIES = [
 /* ---------- ทักษะความรู้ความเข้าใจ: กิจกรรม ---------- */
 // อ่านค่าความดัน: เลือกระดับตามเกณฑ์สมาคมฯ ใช้ค่าที่สูงกว่าระหว่างตัวบน/ตัวล่าง
 function renderBpQuiz(el){
-  const short = ["เหมาะสม", "ปกติ", "สูงกว่าปกติ", "สูงระดับ 1", "สูงระดับ 2", "สูงระดับ 3"];
-  const idxOf = (v, cuts)=>cuts.filter(c=>v >= c).length;
+  const short = ["เหมาะสม", "ปกติ", "เสี่ยง", "สูงระดับ 1", "สูงระดับ 2", "สูงระดับ 3"];
   el.innerHTML = CG_BP_READINGS.map((r,i)=>`<div class="find-card" data-r="${i}">
       <div class="find-q">${i+1}. วัดได้ <b class="bp-read">${r.s}/${r.d}</b> มม.ปรอท อยู่ระดับไหน?</div>
       <div class="bpq-btns">${short.map((n,k)=>`<button type="button" class="btn-gray mini-action" data-k="${k}">${n}</button>`).join('')}</div>
@@ -2522,14 +2533,16 @@ function renderBpQuiz(el){
   el.querySelectorAll('[data-r]').forEach(card=>{
     const r = CG_BP_READINGS[card.dataset.r];
     const ans = bpLevelIndex(r.s, r.d);
-    const si = idxOf(r.s, BP_SYS_CUTS), di = idxOf(r.d, BP_DIA_CUTS);
+    const si = bpPartIndex(r.s, BP_SYS_CUTS), di = bpPartIndex(r.d, BP_DIA_CUTS);
+    const diaText = di === 0 ? `ตัวล่าง ${r.d} น้อยกว่า 80 จึงไม่ทำให้ระดับสูงขึ้น` : `ตัวล่าง ${r.d} อยู่ระดับ "${short[di]}"`;
     card.querySelectorAll('[data-k]').forEach(b=>{
       b.onclick = ()=>{
         const ok = +b.dataset.k === ans;
         const why = si === di
           ? `ตัวบน ${r.s} และตัวล่าง ${r.d} อยู่ระดับ "${short[ans]}" ทั้งคู่`
-          : `ตัวบน ${r.s} อยู่ระดับ "${short[si]}" ตัวล่าง ${r.d} อยู่ระดับ "${short[di]}" จึงใช้ระดับที่สูงกว่า คือ "${short[ans]}"`;
-        setFeedback(card.querySelector('.act-feedback'), ok ? 'ok' : 'bad', `${ok ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูก ลองอีกครั้ง'}${ok ? ' ' + why : ''}`);
+          : `ตัวบน ${r.s} อยู่ระดับ "${short[si]}" ${diaText} ${di === 0 ? 'คำตอบคือ' : 'จึงใช้ระดับที่สูงกว่า คือ'} "${short[ans]}"`;
+        const iso = bpIsolatedType(r.s, r.d);
+        setFeedback(card.querySelector('.act-feedback'), ok ? 'ok' : 'bad', `${ok ? '✅ ถูกต้อง!' : '❌ ยังไม่ถูก ลองอีกครั้ง'}${ok ? ' ' + why + (iso ? ' · ชนิด ' + iso.split(':')[0] : '') : ''}`);
       };
     });
   });
